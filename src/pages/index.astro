@@ -13,9 +13,7 @@ import { APPS } from '../data/apps';
     <div class="container hero-grid">
       <div class="hero-copy reveal">
         <p class="eyebrow">
-          <span>{SITE.role}</span>
-          <span aria-hidden="true">·</span>
-          <span>{SITE.location}</span>
+          {SITE.role} · {SITE.location}
         </p>
 
         <h1>{SITE.headline}</h1>
@@ -87,26 +85,25 @@ import { APPS } from '../data/apps';
         {APPS.map((app, index) => (
           <article
             class:list={['app-card card card-interactive', { 'app-card--featured': index === 0 }]}
-            style={`--app-accent: ${app.accent}; --app-soft: ${app.accentSoft};`}
+            style={`--app-accent: ${app.accent}; --app-accent-dark: ${app.accentDark}; --app-soft: ${app.accentSoft};`}
           >
-            <div class="app-card-top">
-              <div class="app-identity">
-                <img
-                  src={app.logo}
-                  alt={`${app.name} icon`}
-                  class="app-logo"
-                  width="54"
-                  height="54"
-                  loading="lazy"
-                />
-                <div>
-                  <span class="app-status">{app.status}</span>
-                  <h3 class="app-title">
-                    <a href={`/apps/${app.slug}`} class="app-title-link">{app.name}</a>
-                  </h3>
-                </div>
-              </div>
+            <div class="app-card-meta">
+              <span class="app-status">{app.status}</span>
               <span class="app-platform">{app.platform}</span>
+            </div>
+
+            <div class="app-identity">
+              <img
+                src={app.logo}
+                alt={`${app.name} icon`}
+                class="app-logo"
+                width="52"
+                height="52"
+                decoding="async"
+              />
+              <h3 class="app-title">
+                <a href={`/apps/${app.slug}`} class="app-title-link">{app.name}</a>
+              </h3>
             </div>
 
             <p class="app-subtitle">{app.subtitle}</p>
@@ -170,7 +167,7 @@ import { APPS } from '../data/apps';
           </p>
         </div>
         <div class="about-banner-cta">
-          <a href="/about" class="btn btn-primary">Read About Me &amp; Anime Shelf →</a>
+          <a href="/about" class="btn btn-primary about-cta-btn">Read About Me &amp; Anime Shelf&nbsp;→</a>
         </div>
       </div>
     </div>
@@ -328,13 +325,15 @@ import { APPS } from '../data/apps';
     min-width: 0;
   }
 
-  .app-card-top {
+  .app-card-meta {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 18px;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
   }
 
   .app-identity {
@@ -342,12 +341,13 @@ import { APPS } from '../data/apps';
     align-items: center;
     gap: 14px;
     min-width: 0;
+    margin-bottom: 16px;
   }
 
   .app-logo {
-    width: 54px;
-    height: 54px;
-    border-radius: 15px;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
     object-fit: cover;
     border: 1px solid var(--border);
     background: var(--bg-tinted);
@@ -359,7 +359,6 @@ import { APPS } from '../data/apps';
     font-family: var(--font-mono);
     font-size: 11px;
     color: var(--sage);
-    margin-bottom: 3px;
   }
 
   .app-title {
@@ -377,7 +376,7 @@ import { APPS } from '../data/apps';
   .app-platform {
     font-family: var(--font-mono);
     font-size: 11px;
-    padding: 4px 9px;
+    padding: 3px 9px;
     border-radius: 999px;
     background: var(--bg-tinted);
     color: var(--ink-muted);
@@ -426,6 +425,10 @@ import { APPS } from '../data/apps';
     height: 6px;
     border-radius: 999px;
     background: var(--app-accent);
+  }
+
+  :global([data-theme="dark"]) .app-highlights li::before {
+    background: var(--app-accent-dark);
   }
 
   .app-card-foot {

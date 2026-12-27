@@ -23,7 +23,7 @@ const otherApps = APPS.filter((item) => item.slug !== app.slug);
   title={`${app.name} — ${SITE.brand} by ${SITE.name}`}
   description={`${app.name}: ${app.subtitle} ${app.summary}`}
 >
-  <article class="app-page" style={`--app-accent: ${app.accent}; --app-soft: ${app.accentSoft};`}>
+  <article class="app-page" style={`--app-accent: ${app.accent}; --app-accent-dark: ${app.accentDark}; --app-soft: ${app.accentSoft};`}>
     <!-- APP HERO -->
     <section class="app-hero">
       <div class="container">
@@ -86,7 +86,7 @@ const otherApps = APPS.filter((item) => item.slug !== app.slug);
             {app.screenshots.map((shot) => (
               <figure class="phone-showcase">
                 <div class="phone-bezel">
-                  <img src={shot.src} alt={shot.alt} loading="lazy" />
+                  <img src={shot.src} alt={shot.alt} decoding="async" />
                 </div>
                 <figcaption>{shot.caption}</figcaption>
               </figure>
@@ -174,7 +174,7 @@ const otherApps = APPS.filter((item) => item.slug !== app.slug);
         <div class="other-grid">
           {otherApps.map((other) => (
             <a href={`/apps/${other.slug}`} class="other-card card card-interactive">
-              <img src={other.logo} alt={`${other.name} icon`} width="48" height="48" class="other-logo" loading="lazy" />
+              <img src={other.logo} alt={`${other.name} icon`} width="48" height="48" class="other-logo" decoding="async" />
               <div class="other-copy">
                 <span class="other-status">{other.status}</span>
                 <h3>{other.name}</h3>
@@ -347,6 +347,10 @@ const otherApps = APPS.filter((item) => item.slug !== app.slug);
     height: 7px;
     border-radius: 999px;
     background: var(--app-accent);
+  }
+
+  :global([data-theme="dark"]) .mockup-checklist li::before {
+    background: var(--app-accent-dark);
   }
 
   /* Features */

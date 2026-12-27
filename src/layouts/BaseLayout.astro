@@ -91,11 +91,25 @@ const ogImageUrl = new URL(ogImage, Astro.site ?? 'https://gvrgowtham.github.io'
 
         const menuBtn = document.getElementById('mobile-menu-btn');
         const mobileNav = document.getElementById('mobile-nav');
+        function closeMobileNav() {
+          if (!mobileNav || mobileNav.hidden) return;
+          mobileNav.hidden = true;
+          menuBtn?.setAttribute('aria-expanded', 'false');
+        }
         menuBtn?.addEventListener('click', () => {
           if (!mobileNav) return;
           const isOpen = !mobileNav.hidden;
           mobileNav.hidden = isOpen;
           menuBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+        mobileNav?.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', closeMobileNav);
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeMobileNav();
+        });
+        window.addEventListener('resize', () => {
+          if (window.innerWidth > 760) closeMobileNav();
         });
       })();
     </script>

@@ -46,7 +46,10 @@ import { ANIME_SHELF } from '../data/anime';
   <div class="soot-modal-card">
     <div class="soot-modal-head">
       <div>
-        <p class="eyebrow eyebrow--accent" style="margin-bottom: 6px;">Secret Workshop Note · すすわたり</p>
+        <p class="eyebrow eyebrow--accent" style="margin-bottom: 6px;">
+          <span>Secret Workshop Note ·</span>
+          <span class="nowrap">すすわたり</span>
+        </p>
         <h2 id="soot-modal-title" class="soot-modal-title">You found the soot sprite.</h2>
       </div>
       <button type="button" id="soot-modal-close" class="soot-close-btn" aria-label="Close secret note">
@@ -323,6 +326,14 @@ import { ANIME_SHELF } from '../data/anime';
   @media (max-width: 680px) {
     .soot-panel {
       grid-template-columns: 1fr;
+    }
+
+    .soot-modal-foot {
+      justify-content: stretch;
+    }
+
+    .soot-modal-foot .btn {
+      flex: 1 1 100%;
     }
   }
 </style>

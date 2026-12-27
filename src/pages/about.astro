@@ -93,7 +93,7 @@ import { ANIME_SHELF } from '../data/anime';
         {ANIME_SHELF.allTimeFavorites.map((item) => (
           <article class="anime-card card">
             <div class="anime-art">
-              <img src={item.art} alt={item.artAlt} loading="lazy" />
+              <img src={item.art} alt={item.artAlt} decoding="async" />
               <span class="anime-jp-tag">{item.japaneseTitle}</span>
             </div>
 
@@ -278,9 +278,11 @@ import { ANIME_SHELF } from '../data/anime';
 
   .anime-head {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: 10px;
+    column-gap: 10px;
+    row-gap: 4px;
     margin-bottom: 12px;
   }
 

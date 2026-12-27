@@ -127,8 +127,10 @@ button {
 /* Typography utilities */
 .eyebrow {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  column-gap: 8px;
+  row-gap: 4px;
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 600;
@@ -136,10 +138,15 @@ button {
   text-transform: uppercase;
   color: var(--sage);
   margin: 0 0 14px;
+  line-height: 1.5;
 }
 
 .eyebrow--accent {
   color: var(--accent);
+}
+
+.nowrap {
+  white-space: nowrap;
 }
 
 h1,
@@ -197,6 +204,14 @@ h3 {
   cursor: pointer;
   transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
   white-space: nowrap;
+  max-width: 100%;
+}
+
+@media (max-width: 480px) {
+  .btn {
+    white-space: normal;
+    text-align: center;
+  }
 }
 
 .btn:hover {
@@ -246,7 +261,12 @@ h3 {
   border-color: var(--border-strong);
 }
 
-/* Section spacing */
+/* Section spacing & sticky-header anchor offset */
+section[id],
+footer[id] {
+  scroll-margin-top: 84px;
+}
+
 .section {
   padding: clamp(56px, 7vw, 96px) 0;
 }

@@ -24,6 +24,7 @@ export interface AppItem {
   version?: string;
   platform: string;
   accent: string;
+  accentDark: string;
   accentSoft: string;
   logo: string;
   summary: string;
@@ -49,6 +50,7 @@ export const APPS: AppItem[] = [
     version: 'v3.9.8',
     platform: 'Android',
     accent: '#D96B4F',
+    accentDark: '#ED8F75',
     accentSoft: 'rgba(217, 107, 79, 0.12)',
     logo: '/images/apps/bloom-bump/logo.png',
     summary:
@@ -151,6 +153,7 @@ export const APPS: AppItem[] = [
     version: 'v0.15',
     platform: 'Android',
     accent: '#C07B3A',
+    accentDark: '#E6A259',
     accentSoft: 'rgba(192, 123, 58, 0.13)',
     logo: '/images/apps/wanderers-ledger/logo.png',
     summary:
@@ -253,6 +256,7 @@ export const APPS: AppItem[] = [
     version: 'Android 9+',
     platform: 'Android (Kotlin)',
     accent: '#0F4C45',
+    accentDark: '#5EC2B2',
     accentSoft: 'rgba(15, 76, 69, 0.12)',
     logo: '/images/apps/securopass/logo.svg',
     summary:
