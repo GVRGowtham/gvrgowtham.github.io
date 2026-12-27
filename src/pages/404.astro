@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title={`Page Not Found — ${SITE.name} (${SITE.brand})`}
+  description="This page wandered off the map. Head back to Venkat Raman's portfolio and vg.life.apps workshop."
+>
+  <section class="section">
+    <div class="container not-found">
+      <p class="eyebrow eyebrow--accent">404 · Wandered Off the Map</p>
+      <h1>Nothing happened… here.</h1>
+      <p class="lead">
+        This page doesn’t exist, or a soot sprite carried it away. Head back to the workshop to explore
+        <strong>{SITE.brand}</strong> or learn more about me.
+      </p>
+      <div class="nf-actions">
+        <a href="/" class="btn btn-primary">Return Home</a>
+        <a href="/about" class="btn btn-secondary">Visit About</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    max-width: 560px;
+    padding: clamp(40px, 8vw, 96px) 0;
+  }
+
+  .not-found .lead {
+    margin-top: 16px;
+  }
+
+  .nf-actions {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+</style>

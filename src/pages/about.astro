@@ -1,0 +1,362 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+import { ANIME_SHELF } from '../data/anime';
+---
+
+<BaseLayout
+  title={`About — ${SITE.name} (${SITE.brand})`}
+  description={`About ${SITE.name}: ${SITE.role}, forever a student & builder behind ${SITE.brand}, and an illustrated anime shelf featuring One Piece, Your Name, and Weathering with You.`}
+>
+  <!-- ABOUT HERO -->
+  <section class="about-hero">
+    <div class="container about-hero-grid">
+      <div class="reveal">
+        <p class="eyebrow">About · {SITE.location}</p>
+        <h1>Forever a student, curious by nature, builder at heart.</h1>
+        <p class="lead about-lead">
+          I’m <strong>{SITE.name}</strong> — an <strong>{SITE.role}</strong> based in {SITE.location}.
+          Before stepping into engineering management, I spent over seven years as a hands-on software engineer.
+          Moving into leadership changed my day-to-day craft, not my curiosity: I still love unpacking messy
+          real-world problems, thinking carefully through every edge case, and shipping clean software from scratch.
+        </p>
+      </div>
+
+      <aside class="about-card card reveal reveal-delay-1">
+        <p class="eyebrow eyebrow--accent">Quick Snapshot</p>
+        <dl class="snapshot-list">
+          <div>
+            <dt>Name</dt>
+            <dd>{SITE.name}</dd>
+          </div>
+          <div>
+            <dt>Role</dt>
+            <dd>{SITE.role}</dd>
+          </div>
+          <div>
+            <dt>Based In</dt>
+            <dd>{SITE.location}</dd>
+          </div>
+          <div>
+            <dt>Indie Label</dt>
+            <dd>{SITE.brand} <span class="muted">(my initials)</span></dd>
+          </div>
+          <div>
+            <dt>Contact</dt>
+            <dd><a href={SITE.links.email}>{SITE.email}</a></dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- THE VG.LIFE.APPS STORY -->
+  <section class="section section--bordered">
+    <div class="container story-grid">
+      <div>
+        <p class="eyebrow">The Indie Workshop</p>
+        <h2>Why I build under {SITE.brand}.</h2>
+      </div>
+
+      <div class="story-prose">
+        <p>
+          <strong>vg</strong> stands for my initials, and <strong>{SITE.brand}</strong> is my personal indie workshop.
+          None of the apps here started as a startup pitch or a trend-chasing experiment — each one started with a
+          conversation in everyday life.
+        </p>
+        <p>
+          <a href="/apps/bloom-bump"><strong>Bloom &amp; Bump</strong></a> began when a friend told me how hard it was
+          to keep track of her daily pregnancy hydration, nutrition, and exercise goals without getting buried in clinical charts.
+          <a href="/apps/wanderers-ledger"><strong>Wanderer’s Ledger</strong></a> came out of my own travels, when tracking
+          spends across trips and hanging onto physical receipts kept getting in the way of enjoying the journey.
+          And <a href="/apps/securopass"><strong>SecuroPass</strong></a> was born when my wife asked for an offline-first
+          password manager with a very specific set of features that respected her privacy without making her memorize yet another master password.
+        </p>
+        <p>
+          I believe good engineering shows up in the quiet details: working reliably in airplane mode, never sending private
+          life data to unnecessary third-party servers, and sweating the little UX moments until an app feels calm to open every day.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANIME SHELF -->
+  <section class="section section--bordered" id="anime-shelf">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow eyebrow--accent">Otaku Corner · アニメ棚</p>
+        <h2>The Anime Shelf.</h2>
+        <p class="lead">{ANIME_SHELF.intro}</p>
+      </div>
+
+      <div class="anime-grid">
+        {ANIME_SHELF.allTimeFavorites.map((item) => (
+          <article class="anime-card card">
+            <div class="anime-art">
+              <img src={item.art} alt={item.artAlt} loading="lazy" />
+              <span class="anime-jp-tag">{item.japaneseTitle}</span>
+            </div>
+
+            <div class="anime-body">
+              <div class="anime-head">
+                <h3>{item.title}</h3>
+                <span class="anime-char">{item.character}</span>
+              </div>
+
+              <blockquote class="anime-quote">{item.quote}</blockquote>
+              {item.quoteSub && <p class="anime-quote-sub">{item.quoteSub}</p>}
+              <p class="anime-note">{item.note}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- CURRENTLY WATCHING -->
+      <div class="watching-wrap">
+        <p class="eyebrow" style="margin-bottom: 16px;">Currently Watching</p>
+        <div class="watching-grid">
+          {ANIME_SHELF.currentlyWatching.map((show) => (
+            <div class="watching-card card">
+              <div class="watching-head">
+                <h3>{show.title}</h3>
+                <span class="tag tag--sage">{show.tag}</span>
+              </div>
+              <p>{show.note}</p>
+            </div>
+          ))}
+        </div>
+        <p class="easter-hint">
+          Psst — if you haven’t spotted the shy little workshop friend perched down in the footer yet, go say hello.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about-hero {
+    padding: clamp(44px, 6vw, 80px) 0 clamp(48px, 6vw, 76px);
+  }
+
+  .about-hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: clamp(28px, 5vw, 56px);
+    align-items: start;
+  }
+
+  .about-lead {
+    margin-top: 20px;
+    max-width: 620px;
+  }
+
+  .about-card {
+    padding: 26px;
+  }
+
+  .snapshot-list {
+    margin: 6px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .snapshot-list > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .snapshot-list > div:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .snapshot-list dt {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-muted);
+    flex-shrink: 0;
+  }
+
+  .snapshot-list dd {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--ink);
+    text-align: right;
+  }
+
+  .snapshot-list dd a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .snapshot-list dd a:hover {
+    text-decoration: underline;
+  }
+
+  /* Story */
+  .story-grid {
+    display: grid;
+    grid-template-columns: 0.72fr 1.28fr;
+    gap: clamp(24px, 5vw, 56px);
+    align-items: start;
+  }
+
+  .story-prose {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    font-size: 16.5px;
+    line-height: 1.78;
+    color: var(--ink-soft);
+  }
+
+  .story-prose p {
+    margin: 0;
+  }
+
+  .story-prose a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Anime Shelf */
+  .anime-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+
+  .anime-card {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .anime-art {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .anime-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .anime-card:hover .anime-art img {
+    transform: scale(1.04);
+  }
+
+  .anime-jp-tag {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(23, 20, 18, 0.76);
+    color: #FAF6EE;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    backdrop-filter: blur(6px);
+  }
+
+  .anime-body {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .anime-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .anime-char {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--sage);
+    white-space: nowrap;
+  }
+
+  .anime-quote {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  .anime-quote-sub {
+    margin: 5px 0 0;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--accent);
+  }
+
+  .anime-note {
+    margin: 14px 0 0;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    line-height: 1.62;
+  }
+
+  /* Currently Watching */
+  .watching-wrap {
+    margin-top: 44px;
+  }
+
+  .watching-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .watching-card {
+    padding: 24px;
+  }
+
+  .watching-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .watching-card p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 15px;
+  }
+
+  .easter-hint {
+    margin: 22px 0 0;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+
+  @media (max-width: 960px) {
+    .about-hero-grid,
+    .story-grid,
+    .anime-grid,
+    .watching-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

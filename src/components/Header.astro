@@ -1,0 +1,301 @@
+---
+import { SITE } from '../data/site';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+const isAppsActive = currentPath.startsWith('/apps');
+const isAboutActive = currentPath.startsWith('/about');
+const isHomeActive = currentPath === '/' || currentPath === '';
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="brand" aria-label={`${SITE.name} — ${SITE.brand} Home`}>
+      <span class="brand-monogram" aria-hidden="true">vg</span>
+      <span class="brand-copy">
+        <span class="brand-name">{SITE.name}</span>
+        <span class="brand-sub">{SITE.brand}</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="/" class:list={['nav-link', { active: isHomeActive }]}>Home</a>
+      <a href="/#workshop" class:list={['nav-link', { active: isAppsActive }]}>Apps</a>
+      <a href="/about" class:list={['nav-link', { active: isAboutActive }]}>About</a>
+      <a href="/#contact" class="nav-link">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button
+        type="button"
+        id="theme-toggle"
+        class="theme-toggle"
+        aria-label="Toggle between Sunlit Studio and Cozy Lamplight theme"
+        title="Switch between Sunlit Studio & Cozy Lamplight"
+      >
+        <span class="theme-icon theme-icon-sun" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+        </span>
+        <span class="theme-icon theme-icon-moon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            <path d="M19 3v4"></path>
+            <path d="M21 5h-4"></path>
+          </svg>
+        </span>
+        <span class="theme-label" id="theme-label">Sunlit</span>
+      </button>
+
+      <button
+        type="button"
+        id="mobile-menu-btn"
+        class="mobile-menu-btn"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+      >
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-nav" class="mobile-nav" hidden>
+    <div class="container mobile-nav-inner">
+      <a href="/" class:list={['mobile-link', { active: isHomeActive }]}>Home</a>
+      <a href="/apps/bloom-bump" class="mobile-link">Bloom &amp; Bump</a>
+      <a href="/apps/wanderers-ledger" class="mobile-link">Wanderer's Ledger</a>
+      <a href="/apps/securopass" class="mobile-link">SecuroPass</a>
+      <a href="/about" class:list={['mobile-link', { active: isAboutActive }]}>About &amp; Anime Shelf</a>
+      <a href="/#contact" class="mobile-link">Contact</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--header-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    transition: background-color 0.35s ease, border-color 0.35s ease;
+  }
+
+  .header-inner {
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .brand-monogram {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--ink);
+    color: var(--bg);
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: -0.04em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-strong);
+    transition: transform 0.2s ease, background-color 0.35s ease, color 0.35s ease;
+  }
+
+  .brand:hover .brand-monogram {
+    transform: rotate(-3deg) scale(1.03);
+  }
+
+  .brand-copy {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .brand-name {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .brand-sub {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--sage);
+    letter-spacing: 0.03em;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .nav-link {
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .nav-link:hover {
+    color: var(--ink);
+    background: var(--bg-tinted);
+  }
+
+  .nav-link.active {
+    color: var(--ink);
+    background: var(--bg-tinted);
+    font-weight: 600;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 13px 7px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.18s ease, background-color 0.25s ease, border-color 0.25s ease;
+  }
+
+  .theme-toggle:hover {
+    transform: translateY(-1px);
+    border-color: var(--accent);
+  }
+
+  .theme-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .theme-toggle:hover .theme-icon {
+    transform: rotate(15deg);
+  }
+
+  .theme-icon-moon {
+    display: none;
+  }
+
+  :global([data-theme="dark"]) .theme-icon-sun {
+    display: none;
+  }
+
+  :global([data-theme="dark"]) .theme-icon-moon {
+    display: inline-flex;
+  }
+
+  .theme-label {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.03em;
+    color: var(--ink-soft);
+  }
+
+  .mobile-menu-btn {
+    display: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
+    color: var(--ink);
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .mobile-nav {
+    border-top: 1px solid var(--border);
+    background: var(--bg-elevated);
+  }
+
+  .mobile-nav-inner {
+    display: flex;
+    flex-direction: column;
+    padding: 14px 0 18px;
+    gap: 4px;
+  }
+
+  .mobile-link {
+    text-decoration: none;
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+
+  .mobile-link:hover,
+  .mobile-link.active {
+    background: var(--bg-tinted);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  @media (max-width: 760px) {
+    .nav-links {
+      display: none;
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+    }
+
+    .theme-label {
+      display: none;
+    }
+
+    .theme-toggle {
+      padding: 8px 10px;
+    }
+  }
+</style>

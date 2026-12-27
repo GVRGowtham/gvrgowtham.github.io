@@ -1,0 +1,437 @@
+---
+import { ANIME_SHELF } from '../data/anime';
+---
+
+<!-- Quietly perched soot-sprite charm — unobtrusive until discovered -->
+<div class="soot-dock" aria-label="Hidden workshop friend">
+  <button
+    type="button"
+    id="soot-sprite-btn"
+    class="soot-btn"
+    aria-label="Say hello to the workshop soot sprite"
+    title="Psst… click the soot sprite"
+  >
+    <svg class="soot-svg" width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- Fuzzy charcoal soot body -->
+      <path
+        d="M32 10 L35 16 L41 11 L41 18 L48 16 L46 23 L54 24 L49 30 L55 35 L48 38 L52 45 L44 45 L46 53 L39 49 L37 56 L32 51 L27 56 L25 49 L18 53 L20 45 L12 45 L16 38 L9 35 L15 30 L10 24 L18 23 L16 16 L23 18 L23 11 L29 16 Z"
+        fill="#1E1917"
+        stroke="#3A312D"
+        stroke-width="1.2"
+        stroke-linejoin="round"
+      />
+      <!-- Expressive curious eyes -->
+      <circle cx="25.5" cy="31.5" r="5.4" fill="#FFFDF8" />
+      <circle cx="38.5" cy="31.5" r="5.4" fill="#FFFDF8" />
+      <circle class="soot-pupil" cx="26.5" cy="31.5" r="2.2" fill="#171412" />
+      <circle class="soot-pupil" cx="37.5" cy="31.5" r="2.2" fill="#171412" />
+      <!-- Tiny held konpeito star candy -->
+      <path d="M51 48 L53 45 L55 48 L58 49 L55 51 L54 54 L51 52 L48 54 L49 51 L46 49 Z" fill="#E6A259" />
+    </svg>
+  </button>
+</div>
+
+<!-- Konpeito candy particle container -->
+<div id="konpeito-layer" class="konpeito-layer" aria-hidden="true"></div>
+
+<!-- Secret Otaku Dispatch Modal -->
+<div
+  id="soot-modal"
+  class="soot-modal-backdrop"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="soot-modal-title"
+  hidden
+>
+  <div class="soot-modal-card">
+    <div class="soot-modal-head">
+      <div>
+        <p class="eyebrow eyebrow--accent" style="margin-bottom: 6px;">Secret Workshop Note · すすわたり</p>
+        <h2 id="soot-modal-title" class="soot-modal-title">You found the soot sprite.</h2>
+      </div>
+      <button type="button" id="soot-modal-close" class="soot-close-btn" aria-label="Close secret note">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <p class="soot-modal-lead">
+      Behind the engineering craft and offline-first code, I’m a proud anime otaku. Here are three moments and lines that never leave me:
+    </p>
+
+    <div class="soot-tabs" role="tablist" aria-label="Favorite anime moments">
+      {ANIME_SHELF.allTimeFavorites.map((item, idx) => (
+        <button
+          type="button"
+          role="tab"
+          class:list={['soot-tab', { active: idx === 0 }]}
+          data-soot-tab={item.id}
+          aria-selected={idx === 0 ? 'true' : 'false'}
+        >
+          {item.title}
+        </button>
+      ))}
+    </div>
+
+    <div class="soot-panels">
+      {ANIME_SHELF.allTimeFavorites.map((item, idx) => (
+        <div
+          class:list={['soot-panel', { active: idx === 0 }]}
+          data-soot-panel={item.id}
+          hidden={idx !== 0}
+        >
+          <div class="soot-art-wrap">
+            <img src={item.art} alt={item.artAlt} decoding="async" />
+          </div>
+          <div class="soot-quote-box">
+            <span class="soot-jp">{item.japaneseTitle} · {item.character}</span>
+            <blockquote>{item.quote}</blockquote>
+            {item.quoteSub && <p class="soot-quote-sub">{item.quoteSub}</p>}
+            <p class="soot-note">{item.note}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="soot-modal-foot">
+      <button type="button" id="soot-more-candy" class="btn btn-secondary">
+        Toss more konpeito
+      </button>
+      <a href="/about#anime-shelf" class="btn btn-primary">
+        Visit the full Anime Shelf
+      </a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .soot-dock {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .soot-btn {
+    background: transparent;
+    border: none;
+    padding: 4px;
+    cursor: pointer;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.78;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  }
+
+  .soot-btn:hover {
+    opacity: 1;
+    transform: translateY(-4px) rotate(-6deg) scale(1.1);
+  }
+
+  .soot-svg {
+    filter: drop-shadow(0 4px 10px rgba(36, 30, 26, 0.16));
+  }
+
+  :global([data-theme="dark"]) .soot-svg {
+    filter: drop-shadow(0 0 12px rgba(230, 162, 89, 0.24));
+  }
+
+  .konpeito-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1200;
+    overflow: hidden;
+  }
+
+  :global(.konpeito-star) {
+    position: fixed;
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+
+  .soot-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    background: rgba(23, 20, 18, 0.62);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .soot-modal-backdrop[hidden] {
+    display: none;
+  }
+
+  .soot-modal-card {
+    width: min(720px, 100%);
+    max-height: min(90vh, 760px);
+    overflow-y: auto;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: clamp(22px, 3.5vw, 32px);
+    box-shadow: var(--shadow-lg);
+    animation: fadeUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .soot-modal-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 10px;
+  }
+
+  .soot-modal-title {
+    font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+  }
+
+  .soot-close-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-tinted);
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .soot-close-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .soot-modal-lead {
+    margin: 0 0 18px;
+    color: var(--ink-soft);
+    font-size: 15px;
+  }
+
+  .soot-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .soot-tab {
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-tinted);
+    color: var(--ink-soft);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .soot-tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFDF8;
+  }
+
+  :global([data-theme="dark"]) .soot-tab.active {
+    color: #171412;
+  }
+
+  .soot-panel {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 20px;
+    align-items: center;
+    background: var(--bg-tinted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 16px;
+  }
+
+  .soot-panel[hidden] {
+    display: none;
+  }
+
+  .soot-art-wrap {
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border: 1px solid var(--border);
+  }
+
+  .soot-art-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .soot-quote-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .soot-jp {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--sage);
+    letter-spacing: 0.03em;
+  }
+
+  .soot-quote-box blockquote {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+
+  .soot-quote-sub {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent);
+  }
+
+  .soot-note {
+    margin: 4px 0 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+
+  .soot-modal-foot {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  @media (max-width: 680px) {
+    .soot-panel {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const btn = document.getElementById('soot-sprite-btn');
+    const modal = document.getElementById('soot-modal');
+    const closeBtn = document.getElementById('soot-modal-close');
+    const moreCandyBtn = document.getElementById('soot-more-candy');
+    const layer = document.getElementById('konpeito-layer');
+
+    const COLORS = ['#E27A63', '#E6A259', '#7EA88A', '#7FB3C8', '#E5A3B3'];
+
+    function burstKonpeito(originX, originY, count = 22) {
+      if (!layer) return;
+      for (let i = 0; i < count; i++) {
+        const star = document.createElement('div');
+        star.className = 'konpeito-star';
+        const color = COLORS[i % COLORS.length];
+        star.innerHTML = `<svg viewBox="0 0 24 24" width="14" height="14" fill="${color}"><path d="M12 2l2.4 5.2 5.6.8-4.1 3.9 1 5.6L12 14.8 7.1 17.5l1-5.6L4 8l5.6-.8L12 2z"/></svg>`;
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const distance = 65 + Math.random() * 140;
+        const dx = Math.cos(angle) * distance;
+        const dy = Math.sin(angle) * distance - 55;
+        const rot = (Math.random() - 0.5) * 320;
+        const duration = 700 + Math.random() * 450;
+
+        star.style.left = `${originX}px`;
+        star.style.top = `${originY}px`;
+        layer.appendChild(star);
+
+        star.animate(
+          [
+            { transform: 'translate(-50%, -50%) scale(0.4) rotate(0deg)', opacity: 1 },
+            { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.15) rotate(${rot}deg)`, opacity: 1, offset: 0.65 },
+            { transform: `translate(calc(-50% + ${dx * 1.15}px), calc(-50% + ${dy + 45}px)) scale(0.3) rotate(${rot * 1.4}deg)`, opacity: 0 },
+          ],
+          { duration, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+        ).onfinish = () => star.remove();
+      }
+    }
+
+    function openModal(x, y) {
+      burstKonpeito(x, y, 24);
+      if (!modal) return;
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      closeBtn?.focus();
+    }
+
+    function closeModal() {
+      if (!modal) return;
+      modal.hidden = true;
+      document.body.style.overflow = '';
+    }
+
+    btn?.addEventListener('click', (e) => {
+      const rect = btn.getBoundingClientRect();
+      openModal(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    });
+
+    moreCandyBtn?.addEventListener('click', () => {
+      const rect = moreCandyBtn.getBoundingClientRect();
+      burstKonpeito(rect.left + rect.width / 2, rect.top + rect.height / 2, 26);
+    });
+
+    closeBtn?.addEventListener('click', closeModal);
+    modal?.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal && !modal.hidden) {
+        closeModal();
+      }
+    });
+
+    // Switch anime tabs inside modal
+    const tabs = document.querySelectorAll('[data-soot-tab]');
+    const panels = document.querySelectorAll('[data-soot-panel]');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-soot-tab');
+        tabs.forEach((t) => {
+          const active = t.getAttribute('data-soot-tab') === target;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        panels.forEach((p) => {
+          const active = p.getAttribute('data-soot-panel') === target;
+          p.classList.toggle('active', active);
+          p.hidden = !active;
+        });
+      });
+    });
+
+    // Quiet keyboard secret: typing "zoro" or "otaku" anywhere outside inputs opens the secret note
+    let buffer = '';
+    document.addEventListener('keydown', (e) => {
+      const tag = document.activeElement?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key.length === 1) {
+        buffer = (buffer + e.key.toLowerCase()).slice(-6);
+        if (buffer.endsWith('zoro') || buffer.endsWith('otaku')) {
+          buffer = '';
+          openModal(window.innerWidth / 2, window.innerHeight / 2);
+        }
+      }
+    });
+  })();
+</script>

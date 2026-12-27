@@ -1,0 +1,505 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+import { APPS } from '../data/apps';
+---
+
+<BaseLayout
+  title={`${SITE.name} — ${SITE.brand} | Indie App Workshop`}
+  description={`${SITE.name} (${SITE.role}). Personal digital home and indie app workshop behind Bloom & Bump, Wanderer's Ledger, and SecuroPass.`}
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">
+          <span>{SITE.role}</span>
+          <span aria-hidden="true">·</span>
+          <span>{SITE.location}</span>
+        </p>
+
+        <h1>{SITE.headline}</h1>
+
+        <p class="lead hero-lead">{SITE.intro}</p>
+
+        <div class="hero-actions">
+          <a href="#workshop" class="btn btn-primary">Explore {SITE.brand}</a>
+          <a href="/about" class="btn btn-secondary">About Me</a>
+        </div>
+
+        <div class="hero-meta">
+          <a href={SITE.links.github} target="_blank" rel="noopener noreferrer" class="meta-link">
+            GitHub
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a href={SITE.links.linkedin} target="_blank" rel="noopener noreferrer" class="meta-link">
+            LinkedIn
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a href={SITE.links.email} class="meta-link">
+            {SITE.email}
+          </a>
+        </div>
+      </div>
+
+      <figure class="hero-stage reveal reveal-delay-1">
+        <div class="workshop-frame">
+          <img
+            src="/images/art/workshop-day.webp"
+            alt="Sunlit Studio Ghibli-inspired attic workshop desk overlooking rolling green hills, with a laptop, leather travel journal, brass compass, terracotta coffee mug, sage plant, and a tiny soot sprite peeking from behind notebooks"
+            class="workshop-img workshop-img--day"
+            width="1400"
+            height="1050"
+            fetchpriority="high"
+          />
+          <img
+            src="/images/art/workshop-night.webp"
+            alt="Cozy lamplight evening version of the attic workshop desk with a warm glowing brass desk lamp, starry crescent moon sky, and fireflies over the hills"
+            class="workshop-img workshop-img--night"
+            width="1400"
+            height="1050"
+          />
+        </div>
+        <figcaption class="workshop-caption">
+          <span class="caption-day">Sunlit studio · flip the theme toggle to light the evening lamp</span>
+          <span class="caption-night">Cozy lamplight · late-night tinkering under a quiet sky</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- VG.LIFE.APPS STUDIO SPOTLIGHT -->
+  <section class="section section--bordered" id="workshop">
+    <div class="container">
+      <div class="studio-head">
+        <div class="section-header" style="margin-bottom: 0;">
+          <p class="eyebrow eyebrow--accent">Indie Workshop · {SITE.brand}</p>
+          <h2>Three apps born from real life.</h2>
+          <p class="lead">{SITE.brandStory}</p>
+        </div>
+        <div class="studio-stamp" aria-label="vg.life.apps personal studio mark">
+          <span class="stamp-code">vg.life.apps</span>
+          <span class="stamp-sub">3 Android Apps · Offline-First</span>
+        </div>
+      </div>
+
+      <div class="apps-grid">
+        {APPS.map((app, index) => (
+          <article
+            class:list={['app-card card card-interactive', { 'app-card--featured': index === 0 }]}
+            style={`--app-accent: ${app.accent}; --app-soft: ${app.accentSoft};`}
+          >
+            <div class="app-card-top">
+              <div class="app-identity">
+                <img
+                  src={app.logo}
+                  alt={`${app.name} icon`}
+                  class="app-logo"
+                  width="54"
+                  height="54"
+                  loading="lazy"
+                />
+                <div>
+                  <span class="app-status">{app.status}</span>
+                  <h3 class="app-title">
+                    <a href={`/apps/${app.slug}`} class="app-title-link">{app.name}</a>
+                  </h3>
+                </div>
+              </div>
+              <span class="app-platform">{app.platform}</span>
+            </div>
+
+            <p class="app-subtitle">{app.subtitle}</p>
+            <p class="app-summary">{app.summary}</p>
+
+            <ul class="app-highlights">
+              {app.highlights.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+
+            <div class="app-card-foot">
+              <a href={`/apps/${app.slug}`} class="btn btn-primary app-btn">
+                Read the Story &amp; Craft
+              </a>
+              <a
+                href={app.links[0].href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-ghost app-btn"
+              >
+                App Site ↗
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CRAFT PRINCIPLES -->
+  <section class="section section--bordered">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">How I Think Through Problems</p>
+        <h2>Quiet software that respects your attention and privacy.</h2>
+      </div>
+
+      <div class="principles-grid">
+        {SITE.principles.map((p) => (
+          <div class="principle-item">
+            <span class="principle-num">{p.num}</span>
+            <h3>{p.title}</h3>
+            <p>{p.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- PERSONAL NOTE / ABOUT INVITATION -->
+  <section class="section section--bordered">
+    <div class="container">
+      <div class="about-banner card">
+        <div class="about-banner-copy">
+          <p class="eyebrow">Beyond the Code</p>
+          <h2>7+ years of engineering, now leading teams — still curious as day one.</h2>
+          <p class="lead">
+            Read more about my path into engineering management, why I keep building side apps under
+            <strong>{SITE.brand}</strong>, and browse the illustrated anime shelf that keeps me inspired.
+          </p>
+        </div>
+        <div class="about-banner-cta">
+          <a href="/about" class="btn btn-primary">Read About Me &amp; Anime Shelf →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding: clamp(44px, 6vw, 84px) 0 clamp(56px, 7vw, 96px);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: clamp(32px, 5vw, 60px);
+    align-items: center;
+  }
+
+  .hero-lead {
+    margin-top: 20px;
+    max-width: 560px;
+  }
+
+  .hero-actions {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .hero-meta {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .meta-link {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--ink-muted);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .meta-link:hover {
+    color: var(--accent);
+  }
+
+  /* Cross-fading Day / Night Workshop Frame */
+  .hero-stage {
+    margin: 0;
+  }
+
+  .workshop-frame {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-lg);
+    background: var(--bg-tinted);
+  }
+
+  .workshop-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .workshop-img--day {
+    opacity: 1;
+  }
+
+  .workshop-img--night {
+    opacity: 0;
+  }
+
+  :global([data-theme="dark"]) .workshop-img--day {
+    opacity: 0;
+  }
+
+  :global([data-theme="dark"]) .workshop-img--night {
+    opacity: 1;
+  }
+
+  .workshop-caption {
+    margin-top: 12px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-muted);
+    text-align: center;
+  }
+
+  .caption-night {
+    display: none;
+  }
+
+  :global([data-theme="dark"]) .caption-day {
+    display: none;
+  }
+
+  :global([data-theme="dark"]) .caption-night {
+    display: inline;
+  }
+
+  /* Studio Spotlight */
+  .studio-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 42px;
+  }
+
+  .studio-stamp {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding: 12px 18px;
+    border-radius: var(--radius-md);
+    border: 1px dashed var(--border-strong);
+    background: var(--bg-elevated);
+  }
+
+  .stamp-code {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .stamp-sub {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+
+  .apps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+
+  .app-card {
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    min-width: 0;
+  }
+
+  .app-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .app-identity {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .app-logo {
+    width: 54px;
+    height: 54px;
+    border-radius: 15px;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    background: var(--bg-tinted);
+    flex-shrink: 0;
+  }
+
+  .app-status {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--sage);
+    margin-bottom: 3px;
+  }
+
+  .app-title {
+    font-size: 1.32rem;
+  }
+
+  .app-title-link {
+    text-decoration: none;
+  }
+
+  .app-title-link:hover {
+    color: var(--accent);
+  }
+
+  .app-platform {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: var(--bg-tinted);
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+
+  .app-subtitle {
+    margin: 0 0 10px;
+    font-weight: 600;
+    font-size: 15.5px;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+
+  .app-summary {
+    margin: 0 0 18px;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    line-height: 1.62;
+  }
+
+  .app-highlights {
+    list-style: none;
+    padding: 16px 0 0;
+    margin: auto 0 22px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .app-highlights li {
+    position: relative;
+    padding-left: 16px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.45;
+  }
+
+  .app-highlights li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--app-accent);
+  }
+
+  .app-card-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .app-btn {
+    padding: 10px 16px;
+    font-size: 13.5px;
+  }
+
+  /* Craft Principles */
+  .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .principle-item {
+    padding-top: 20px;
+    border-top: 1px solid var(--border-strong);
+  }
+
+  .principle-num {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .principle-item p {
+    margin: 10px 0 0;
+    font-size: 15px;
+    color: var(--ink-soft);
+  }
+
+  /* About Banner */
+  .about-banner {
+    padding: clamp(28px, 4vw, 44px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+
+  .about-banner-copy {
+    max-width: 660px;
+  }
+
+  .about-banner-copy p.lead {
+    margin-top: 12px;
+  }
+
+  @media (max-width: 980px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .apps-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .principles-grid {
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    .studio-stamp {
+      align-items: flex-start;
+    }
+  }
+</style>

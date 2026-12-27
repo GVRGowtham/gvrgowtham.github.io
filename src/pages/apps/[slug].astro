@@ -1,0 +1,463 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SecuroPassMockup from '../../components/SecuroPassMockup.astro';
+import { APPS, type AppItem } from '../../data/apps';
+import { SITE } from '../../data/site';
+
+export function getStaticPaths() {
+  return APPS.map((app) => ({
+    params: { slug: app.slug },
+    props: { app },
+  }));
+}
+
+interface Props {
+  app: AppItem;
+}
+
+const { app } = Astro.props;
+const otherApps = APPS.filter((item) => item.slug !== app.slug);
+---
+
+<BaseLayout
+  title={`${app.name} — ${SITE.brand} by ${SITE.name}`}
+  description={`${app.name}: ${app.subtitle} ${app.summary}`}
+>
+  <article class="app-page" style={`--app-accent: ${app.accent}; --app-soft: ${app.accentSoft};`}>
+    <!-- APP HERO -->
+    <section class="app-hero">
+      <div class="container">
+        <a href="/#workshop" class="back-link">← Back to {SITE.brand}</a>
+
+        <div class="app-hero-grid">
+          <div class="app-hero-copy reveal">
+            <div class="app-hero-identity">
+              <img
+                src={app.logo}
+                alt={`${app.name} app icon`}
+                class="app-hero-logo"
+                width="68"
+                height="68"
+              />
+              <div>
+                <p class="eyebrow" style="margin-bottom: 4px;">
+                  {app.status}{app.version ? ` · ${app.version}` : ''} · {app.platform}
+                </p>
+                <h1>{app.name}</h1>
+              </div>
+            </div>
+
+            <p class="app-hero-sub">{app.subtitle}</p>
+            <p class="lead">{app.summary}</p>
+
+            <div class="app-actions">
+              {app.links.map((link) => (
+                <a
+                  href={link.href}
+                  target={link.external ? '_blank' : undefined}
+                  rel={link.external ? 'noopener noreferrer' : undefined}
+                  class:list={['btn', `btn-${link.variant}`]}
+                >
+                  {link.label}{link.external ? ' ↗' : ''}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <aside class="story-card card reveal reveal-delay-1">
+            <p class="eyebrow eyebrow--accent">Why I Built It</p>
+            <p class="story-text">“{app.whyIBuiltIt}”</p>
+            <p class="story-attr">— {SITE.name}, {SITE.brand}</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISUAL SHOWCASE -->
+    <section class="section section--bordered">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Inside the App</p>
+          <h2>Designed to feel calm in real daily use.</h2>
+        </div>
+
+        {app.screenshots && app.screenshots.length > 0 && (
+          <div class="screenshots-grid">
+            {app.screenshots.map((shot) => (
+              <figure class="phone-showcase">
+                <div class="phone-bezel">
+                  <img src={shot.src} alt={shot.alt} loading="lazy" />
+                </div>
+                <figcaption>{shot.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
+
+        {app.useInteractiveMockup && (
+          <div class="mockup-stage">
+            <SecuroPassMockup />
+            <div class="mockup-notes">
+              <h3>Built for real mobile sign-ins</h3>
+              <p class="lead">
+                Browse account names without friction, verify your fingerprint once for a smooth 5-minute window,
+                and let SecuroPass wipe the key from memory the moment your screen turns off.
+              </p>
+              <ul class="mockup-checklist">
+                <li>Zero vendor servers &amp; zero master password to memorize</li>
+                <li>Native Android Autofill across apps and browsers</li>
+                <li>One-tap Email, Phone, Username, or PIN-only support</li>
+                <li>FLAG_SECURE blocks screenshots and Recents previews</li>
+              </ul>
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <!-- KEY FEATURES -->
+    <section class="section section--bordered">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Highlights</p>
+          <h2>What makes {app.name} thoughtful.</h2>
+        </div>
+
+        <div class="features-grid">
+          {app.features.map((feat, i) => (
+            <div class="feature-card card">
+              <span class="feature-num">0{i + 1}</span>
+              <h3>{feat.title}</h3>
+              <p>{feat.summary}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ENGINEERING & ARCHITECTURE DEEP-DIVE -->
+    <section class="section section--bordered">
+      <div class="container">
+        <div class="arch-wrap">
+          <div class="section-header">
+            <p class="eyebrow">Engineering &amp; Architecture</p>
+            <h2>Under the hood.</h2>
+            <p class="lead">{app.architecture.overview}</p>
+          </div>
+
+          <div class="stack-row" aria-label="Technology stack">
+            {app.architecture.stack.map((tech) => (
+              <span class="tag">{tech}</span>
+            ))}
+          </div>
+
+          <div class="pillars-grid">
+            {app.architecture.pillars.map((pillar) => (
+              <div class="pillar-card card">
+                <h3>{pillar.label}</h3>
+                <p>{pillar.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OTHER APPS IN VG.LIFE.APPS -->
+    <section class="section section--bordered">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">More from {SITE.brand}</p>
+          <h2>Explore the other workshop apps.</h2>
+        </div>
+
+        <div class="other-grid">
+          {otherApps.map((other) => (
+            <a href={`/apps/${other.slug}`} class="other-card card card-interactive">
+              <img src={other.logo} alt={`${other.name} icon`} width="48" height="48" class="other-logo" loading="lazy" />
+              <div class="other-copy">
+                <span class="other-status">{other.status}</span>
+                <h3>{other.name}</h3>
+                <p>{other.subtitle}</p>
+              </div>
+              <span class="other-arrow" aria-hidden="true">→</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .app-hero {
+    padding: clamp(32px, 5vw, 60px) 0 clamp(48px, 6vw, 76px);
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--ink-muted);
+    text-decoration: none;
+    margin-bottom: 28px;
+    transition: color 0.2s ease;
+  }
+
+  .back-link:hover {
+    color: var(--accent);
+  }
+
+  .app-hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: clamp(28px, 4.5vw, 52px);
+    align-items: start;
+  }
+
+  .app-hero-identity {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+
+  .app-hero-logo {
+    width: 68px;
+    height: 68px;
+    border-radius: 18px;
+    object-fit: cover;
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-sm);
+    flex-shrink: 0;
+  }
+
+  .app-hero-sub {
+    margin: 0 0 14px;
+    font-family: var(--font-serif);
+    font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .app-actions {
+    margin-top: 26px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .story-card {
+    padding: clamp(24px, 3vw, 32px);
+    background: var(--bg-tinted);
+  }
+
+  .story-text {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.12rem;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+
+  .story-attr {
+    margin: 16px 0 0;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+
+  /* Screenshots inside phone frames */
+  .screenshots-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 360px));
+    justify-content: center;
+    gap: clamp(24px, 4vw, 48px);
+  }
+
+  .phone-showcase {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .phone-bezel {
+    width: min(320px, 100%);
+    padding: 10px;
+    border-radius: 36px;
+    background: var(--bg-elevated);
+    border: 2px solid var(--border-strong);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .phone-bezel img {
+    width: 100%;
+    border-radius: 26px;
+    display: block;
+  }
+
+  .phone-showcase figcaption {
+    font-size: 14px;
+    color: var(--ink-muted);
+    text-align: center;
+  }
+
+  /* SecuroPass mockup stage */
+  .mockup-stage {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: clamp(28px, 5vw, 56px);
+    align-items: center;
+  }
+
+  .mockup-notes {
+    max-width: 520px;
+  }
+
+  .mockup-notes .lead {
+    margin-top: 12px;
+  }
+
+  .mockup-checklist {
+    list-style: none;
+    padding: 0;
+    margin: 22px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .mockup-checklist li {
+    position: relative;
+    padding-left: 18px;
+    color: var(--ink-soft);
+    font-size: 15px;
+  }
+
+  .mockup-checklist li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--app-accent);
+  }
+
+  /* Features */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .feature-card {
+    padding: 26px;
+  }
+
+  .feature-num {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .feature-card p {
+    margin: 10px 0 0;
+    color: var(--ink-soft);
+    font-size: 15px;
+  }
+
+  /* Architecture */
+  .stack-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .pillar-card {
+    padding: 24px;
+  }
+
+  .pillar-card p {
+    margin: 10px 0 0;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+  }
+
+  /* Other Apps */
+  .other-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .other-card {
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-decoration: none;
+  }
+
+  .other-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .other-copy {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .other-status {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--sage);
+  }
+
+  .other-copy p {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+
+  .other-arrow {
+    font-size: 20px;
+    color: var(--accent);
+    transition: transform 0.2s ease;
+  }
+
+  .other-card:hover .other-arrow {
+    transform: translateX(4px);
+  }
+
+  @media (max-width: 900px) {
+    .app-hero-grid,
+    .mockup-stage,
+    .features-grid,
+    .pillars-grid,
+    .other-grid,
+    .screenshots-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

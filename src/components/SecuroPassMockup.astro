@@ -1,0 +1,352 @@
+---
+// Faithful crafted interactive Android UI preview matching SecuroPass's calm vault design
+---
+
+<div class="sp-phone-wrap" aria-label="SecuroPass Android UI Preview">
+  <div class="sp-phone-frame">
+    <div class="sp-phone-screen">
+      <div class="sp-notch" aria-hidden="true"></div>
+
+      <div class="sp-topbar">
+        <span class="sp-title">Passwords</span>
+        <div class="sp-pills">
+          <span class="sp-pill sp-pill-sync"><span class="sp-dot"></span>Backed up</span>
+          <span class="sp-pill sp-pill-timer" id="sp-timer">4:38</span>
+        </div>
+      </div>
+
+      <div class="sp-search">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <span>Search passwords</span>
+      </div>
+
+      <div class="sp-list">
+        <button type="button" class="sp-row active" data-sp-item="bank">
+          <span class="sp-av sp-av-teal">H</span>
+          <span class="sp-row-text">
+            <span class="sp-row-title">HDFC Bank</span>
+            <span class="sp-row-sub">hdfcbank.com</span>
+          </span>
+          <span class="sp-chip">PIN + Phone</span>
+        </button>
+
+        <button type="button" class="sp-row" data-sp-item="github">
+          <span class="sp-av sp-av-slate">G</span>
+          <span class="sp-row-text">
+            <span class="sp-row-title">GitHub</span>
+            <span class="sp-row-sub">github.com</span>
+          </span>
+          <span class="sp-chip">Email</span>
+        </button>
+
+        <button type="button" class="sp-row" data-sp-item="wifi">
+          <span class="sp-av sp-av-amber">J</span>
+          <span class="sp-row-text">
+            <span class="sp-row-title">Home Fiber Wi-Fi</span>
+            <span class="sp-row-sub">Router · 5 GHz</span>
+          </span>
+          <span class="sp-chip">Wi-Fi</span>
+        </button>
+      </div>
+
+      <div class="sp-detail">
+        <div class="sp-detail-head">
+          <span class="sp-detail-name" id="sp-detail-name">HDFC Bank</span>
+          <span class="sp-detail-badge">AES-256-GCM</span>
+        </div>
+        <div class="sp-field">
+          <span class="sp-field-label" id="sp-field-label">Phone number</span>
+          <span class="sp-field-val" id="sp-field-val">+91 98765 43210</span>
+        </div>
+        <div class="sp-field">
+          <span class="sp-field-label">Password</span>
+          <span class="sp-field-val sp-mono" id="sp-pass-val">••••••••••••••</span>
+        </div>
+        <button type="button" class="sp-copy-btn" id="sp-copy-btn">
+          Fingerprint Verified · Copy Password
+        </button>
+      </div>
+    </div>
+  </div>
+  <p class="sp-caption">Interactive preview — tap any vault entry to inspect SecuroPass’s calm layout</p>
+</div>
+
+<style>
+  .sp-phone-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .sp-phone-frame {
+    width: min(312px, 100%);
+    padding: 10px;
+    border-radius: 36px;
+    background: linear-gradient(165deg, #27322F 0%, #151C1A 100%);
+    border: 2px solid rgba(15, 76, 69, 0.4);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .sp-phone-screen {
+    background: #F6F9F8;
+    color: #122421;
+    border-radius: 26px;
+    padding: 14px 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    font-family: var(--font-sans);
+  }
+
+  .sp-notch {
+    width: 68px;
+    height: 6px;
+    border-radius: 999px;
+    background: #D6E2DF;
+    margin: 0 auto 2px;
+  }
+
+  .sp-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .sp-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0F3530;
+  }
+
+  .sp-pills {
+    display: flex;
+    gap: 5px;
+  }
+
+  .sp-pill {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 7px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .sp-pill-sync {
+    background: #DCFCE7;
+    color: #166534;
+  }
+
+  .sp-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 999px;
+    background: #16A34A;
+  }
+
+  .sp-pill-timer {
+    background: #E2EEEC;
+    color: #0F4C45;
+  }
+
+  .sp-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 11px;
+    border-radius: 12px;
+    background: #FFFFFF;
+    border: 1px solid #DDE8E5;
+    font-size: 12px;
+    color: #647B76;
+  }
+
+  .sp-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .sp-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 13px;
+    border: 1px solid transparent;
+    background: #FFFFFF;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .sp-row.active {
+    border-color: #0F4C45;
+    background: #ECF6F4;
+  }
+
+  .sp-av {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    flex-shrink: 0;
+  }
+
+  .sp-av-teal { background: #0F4C45; }
+  .sp-av-slate { background: #2F3E46; }
+  .sp-av-amber { background: #B86B2B; }
+
+  .sp-row-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .sp-row-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #122421;
+    line-height: 1.2;
+  }
+
+  .sp-row-sub {
+    font-size: 10.5px;
+    color: #5C736E;
+  }
+
+  .sp-chip {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: #EFF5F3;
+    color: #0F4C45;
+  }
+
+  .sp-detail {
+    background: #FFFFFF;
+    border: 1px solid #D9E6E3;
+    border-radius: 16px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .sp-detail-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .sp-detail-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0F3530;
+  }
+
+  .sp-detail-badge {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    color: #0F4C45;
+    background: #E2F2EE;
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+
+  .sp-field {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .sp-field-label {
+    font-size: 10px;
+    color: #6B827D;
+  }
+
+  .sp-field-val {
+    font-size: 12px;
+    font-weight: 600;
+    color: #162B27;
+  }
+
+  .sp-mono {
+    font-family: var(--font-mono);
+    letter-spacing: 0.08em;
+  }
+
+  .sp-copy-btn {
+    margin-top: 2px;
+    border: none;
+    border-radius: 10px;
+    background: #0F4C45;
+    color: #FFFFFF;
+    padding: 9px 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+
+  .sp-copy-btn:hover {
+    background: #0B3A35;
+  }
+
+  .sp-caption {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-muted);
+    text-align: center;
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const ITEMS = {
+      bank: { name: 'HDFC Bank', label: 'Phone number', val: '+91 98765 43210' },
+      github: { name: 'GitHub', label: 'Email', val: 'builder@example.com' },
+      wifi: { name: 'Home Fiber Wi-Fi', label: 'Network', val: 'Studio_5G (PIN-only)' },
+    };
+
+    const rows = document.querySelectorAll('[data-sp-item]');
+    const nameEl = document.getElementById('sp-detail-name');
+    const labelEl = document.getElementById('sp-field-label');
+    const valEl = document.getElementById('sp-field-val');
+    const copyBtn = document.getElementById('sp-copy-btn');
+
+    rows.forEach((row) => {
+      row.addEventListener('click', () => {
+        const key = row.getAttribute('data-sp-item');
+        const data = key && ITEMS[key];
+        if (!data) return;
+        rows.forEach((r) => r.classList.toggle('active', r === row));
+        if (nameEl) nameEl.textContent = data.name;
+        if (labelEl) labelEl.textContent = data.label;
+        if (valEl) valEl.textContent = data.val;
+      });
+    });
+
+    copyBtn?.addEventListener('click', () => {
+      const original = copyBtn.textContent;
+      copyBtn.textContent = 'Copied · Auto-clears in 30s';
+      setTimeout(() => {
+        copyBtn.textContent = original;
+      }, 1800);
+    });
+  })();
+</script>
