@@ -2,18 +2,19 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../data/site';
 import { APPS } from '../data/apps';
+import { NOW_DESK } from '../data/now';
 ---
 
 <BaseLayout
-  title={`${SITE.name} — ${SITE.brand} | Indie App Workshop`}
-  description={`${SITE.name} (${SITE.role}). Personal digital home and indie app workshop behind Bloom & Bump, Wanderer's Ledger, and SecuroPass.`}
+  title={`${SITE.name} — Engineering Leader & Indie Builder (${SITE.brand})`}
+  description={`${SITE.name} (${SITE.role}, ${SITE.location}). Personal digital home, engineering leadership & AI-first craft, and the indie workshop behind ${SITE.brand}.`}
 >
-  <!-- HERO -->
+  <!-- PERSONAL HERO -->
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy reveal">
         <p class="eyebrow">
-          {SITE.role} · {SITE.location}
+          {SITE.location} · {SITE.role}
         </p>
 
         <h1>{SITE.headline}</h1>
@@ -21,8 +22,8 @@ import { APPS } from '../data/apps';
         <p class="lead hero-lead">{SITE.intro}</p>
 
         <div class="hero-actions">
-          <a href="#workshop" class="btn btn-primary">Explore {SITE.brand}</a>
-          <a href="/about" class="btn btn-secondary">About Me</a>
+          <a href="#about-me" class="btn btn-primary">Meet Venkat</a>
+          <a href="#workbench" class="btn btn-secondary">On the Workbench</a>
         </div>
 
         <div class="hero-meta">
@@ -66,66 +67,161 @@ import { APPS } from '../data/apps';
     </div>
   </section>
 
-  <!-- VG.LIFE.APPS STUDIO SPOTLIGHT -->
-  <section class="section section--bordered" id="workshop">
+  <!-- PERSONAL BENTO: WHO I AM & HOW I THINK -->
+  <section class="section section--bordered" id="about-me">
+    <div class="container">
+      <div class="bento-head">
+        <div class="section-header" style="margin-bottom: 0;">
+          <p class="eyebrow">Who I Am</p>
+          <h2>Forever a student, calm under pressure, curious by nature.</h2>
+        </div>
+        <a href="/about" class="text-link">Read the full story &amp; chapters&nbsp;→</a>
+      </div>
+
+      <div class="personal-bento">
+        <!-- TILE 1 (Wide): Journey & Leadership Craft -->
+        <article class="bento-tile bento-tile--wide card">
+          <p class="eyebrow eyebrow--accent">The Path · TL to EM</p>
+          <h3>Scaling impact through a multiplier effect.</h3>
+          <p class="bento-copy">
+            I spent over seven years as a full-stack engineer and Tech Lead before stepping into engineering
+            management to multiply what a team can build together. What surprised me most? Discovering that the
+            people-and-strategy side of the coin is just as rewarding as shipping code myself.
+          </p>
+
+          <div class="traits-list">
+            {SITE.leadershipTraits.map((trait) => (
+              <div class="trait-row">
+                <h4>{trait.title}</h4>
+                <p>{trait.detail}</p>
+              </div>
+            ))}
+          </div>
+        </article>
+
+        <!-- TILE 2 (Narrow, Tinted): Now / On My Desk -->
+        <aside class="bento-tile bento-tile--narrow bento-tile--tinted card">
+          <div class="now-top">
+            <p class="eyebrow" style="margin-bottom: 0;">{NOW_DESK.eyebrow}</p>
+            <span class="now-date">{NOW_DESK.lastUpdated}</span>
+          </div>
+          <h3>{NOW_DESK.heading}</h3>
+
+          <dl class="now-list">
+            {NOW_DESK.items.map((item) => (
+              <div class="now-row">
+                <dt>{item.label}</dt>
+                <dd>{item.detail}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div class="motto-box">
+            <blockquote>{NOW_DESK.motto.quote}</blockquote>
+            <span>{NOW_DESK.motto.source}</span>
+          </div>
+        </aside>
+
+        <!-- TILE 3 (Narrow): Life Beyond Code -->
+        <article class="bento-tile bento-tile--narrow card">
+          <p class="eyebrow">Off the Clock · Bangalore</p>
+          <h3>Behind the wheel &amp; beyond the screen.</h3>
+          <p class="bento-copy">{SITE.offTheClock}</p>
+
+          <div class="hobby-tags" aria-label="Hobbies and interests">
+            {SITE.hobbies.map((hobby) => (
+              <span class="tag">{hobby}</span>
+            ))}
+          </div>
+        </article>
+
+        <!-- TILE 4 (Wide): Quiet Otaku Peek (text & quote-led) -->
+        <article class="bento-tile bento-tile--wide card">
+          <p class="eyebrow eyebrow--accent">
+            <span>The Otaku Side ·</span>
+            <span class="nowrap">アニメ</span>
+          </p>
+          <h3>Stories of quiet loyalty, longing, and choosing what matters.</h3>
+          <p class="bento-copy">
+            Outside of engineering and road trips, I’m a full-hearted anime otaku. My all-time favorites —
+            <strong>One Piece</strong>, <strong>Your Name</strong>, and <strong>Weathering with You</strong> —
+            have moments and lines that stick with me years later, alongside whatever seasonal Isekai is on my screen
+            this week.
+          </p>
+
+          <div class="otaku-quotes" aria-label="Favorite anime lines">
+            <span>“Nothing happened.”</span>
+            <span aria-hidden="true">·</span>
+            <span>“Kimi no namae wa?”</span>
+            <span aria-hidden="true">·</span>
+            <span>“I want you more than any blue sky.”</span>
+          </div>
+
+          <div class="bento-foot">
+            <a href="/about#anime-shelf" class="text-link">Open the illustrated Anime Shelf&nbsp;→</a>
+            <span class="bento-hint">Psst — keep an eye out in the footer.</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FROM THE WORKBENCH: STORY-LED VG.LIFE.APPS -->
+  <section class="section section--bordered" id="workbench">
     <div class="container">
       <div class="studio-head">
         <div class="section-header" style="margin-bottom: 0;">
-          <p class="eyebrow eyebrow--accent">Indie Workshop · {SITE.brand}</p>
-          <h2>Three apps born from real life.</h2>
+          <p class="eyebrow eyebrow--accent">From the Workbench · {SITE.brand}</p>
+          <h2>When I spot a real problem, I build a solution.</h2>
           <p class="lead">{SITE.brandStory}</p>
         </div>
         <div class="studio-stamp" aria-label="vg.life.apps personal studio mark">
-          <span class="stamp-code">vg.life.apps</span>
-          <span class="stamp-sub">3 Android Apps · Offline-First</span>
+          <span class="stamp-code">{SITE.brand}</span>
+          <span class="stamp-sub">Personal Workshop · 3 Apps</span>
         </div>
       </div>
 
-      <div class="apps-grid">
-        {APPS.map((app, index) => (
+      <div class="workbench-grid">
+        {APPS.map((app) => (
           <article
-            class:list={['app-card card card-interactive', { 'app-card--featured': index === 0 }]}
-            style={`--app-accent: ${app.accent}; --app-accent-dark: ${app.accentDark}; --app-soft: ${app.accentSoft};`}
+            class="wb-card card card-interactive"
+            style={`--app-accent: ${app.accent}; --app-accent-dark: ${app.accentDark};`}
           >
-            <div class="app-card-meta">
-              <span class="app-status">{app.status}</span>
-              <span class="app-platform">{app.platform}</span>
+            <div class="wb-meta">
+              <span class="wb-spark">{app.spark}</span>
+              <span class="wb-status">{app.shortStatus}</span>
             </div>
 
-            <div class="app-identity">
+            <div class="wb-identity">
               <img
                 src={app.logo}
                 alt={`${app.name} icon`}
-                class="app-logo"
-                width="52"
-                height="52"
+                class="wb-logo"
+                width="48"
+                height="48"
                 decoding="async"
               />
-              <h3 class="app-title">
-                <a href={`/apps/${app.slug}`} class="app-title-link">{app.name}</a>
-              </h3>
+              <div>
+                <h3 class="wb-title">
+                  <a href={`/apps/${app.slug}`} class="wb-title-link">{app.name}</a>
+                </h3>
+                <p class="wb-sub">{app.subtitle}</p>
+              </div>
             </div>
 
-            <p class="app-subtitle">{app.subtitle}</p>
-            <p class="app-summary">{app.summary}</p>
+            <p class="wb-blurb">{app.workbenchBlurb}</p>
 
-            <ul class="app-highlights">
-              {app.highlights.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
-
-            <div class="app-card-foot">
-              <a href={`/apps/${app.slug}`} class="btn btn-primary app-btn">
-                Read the Story &amp; Craft
+            <div class="wb-foot">
+              <a href={`/apps/${app.slug}`} class="text-link">
+                Read the story &amp; craft&nbsp;→
               </a>
               <a
                 href={app.links[0].href}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn btn-ghost app-btn"
+                class="wb-ext"
               >
-                App Site ↗
+                App site ↗
               </a>
             </div>
           </article>
@@ -133,50 +229,11 @@ import { APPS } from '../data/apps';
       </div>
     </div>
   </section>
-
-  <!-- CRAFT PRINCIPLES -->
-  <section class="section section--bordered">
-    <div class="container">
-      <div class="section-header">
-        <p class="eyebrow">How I Think Through Problems</p>
-        <h2>Quiet software that respects your attention and privacy.</h2>
-      </div>
-
-      <div class="principles-grid">
-        {SITE.principles.map((p) => (
-          <div class="principle-item">
-            <span class="principle-num">{p.num}</span>
-            <h3>{p.title}</h3>
-            <p>{p.description}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- PERSONAL NOTE / ABOUT INVITATION -->
-  <section class="section section--bordered">
-    <div class="container">
-      <div class="about-banner card">
-        <div class="about-banner-copy">
-          <p class="eyebrow">Beyond the Code</p>
-          <h2>7+ years of engineering, now leading teams — still curious as day one.</h2>
-          <p class="lead">
-            Read more about my path into engineering management, why I keep building side apps under
-            <strong>{SITE.brand}</strong>, and browse the illustrated anime shelf that keeps me inspired.
-          </p>
-        </div>
-        <div class="about-banner-cta">
-          <a href="/about" class="btn btn-primary about-cta-btn">Read About Me &amp; Anime Shelf&nbsp;→</a>
-        </div>
-      </div>
-    </div>
-  </section>
 </BaseLayout>
 
 <style>
   .hero {
-    padding: clamp(44px, 6vw, 84px) 0 clamp(56px, 7vw, 96px);
+    padding: clamp(44px, 6vw, 84px) 0 clamp(56px, 7vw, 92px);
   }
 
   .hero-grid {
@@ -279,14 +336,210 @@ import { APPS } from '../data/apps';
     display: inline;
   }
 
-  /* Studio Spotlight */
+  /* Shared editorial text link */
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+
+  .text-link:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  /* Personal Bento Section */
+  .bento-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 34px;
+  }
+
+  .personal-bento {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 20px;
+  }
+
+  .bento-tile {
+    padding: clamp(24px, 3vw, 32px);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .bento-tile--wide {
+    grid-column: span 7;
+  }
+
+  .bento-tile--narrow {
+    grid-column: span 5;
+  }
+
+  .bento-tile--tinted {
+    background: var(--bg-tinted);
+  }
+
+  .bento-copy {
+    margin: 12px 0 0;
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--ink-soft);
+  }
+
+  .traits-list {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .trait-row h4 {
+    margin: 0 0 6px;
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+
+  .trait-row p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  /* Now / On My Desk Tile */
+  .now-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .now-date {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+
+  .now-list {
+    margin: 18px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .now-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .now-row dt {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+  }
+
+  .now-row dd {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  .motto-box {
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .motto-box blockquote {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.12rem;
+    font-style: italic;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .motto-box span {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--ink-muted);
+  }
+
+  /* Off the Clock Hobbies */
+  .hobby-tags {
+    margin-top: auto;
+    padding-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Quiet Otaku Peek */
+  .otaku-quotes {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-tinted);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 6px;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 15px;
+    color: var(--ink);
+  }
+
+  .bento-foot {
+    margin-top: auto;
+    padding-top: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .bento-hint {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  /* From the Workbench (Story-Led vg.life.apps) */
   .studio-head {
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
     gap: 24px;
     flex-wrap: wrap;
-    margin-bottom: 42px;
+    margin-bottom: 36px;
   }
 
   .studio-stamp {
@@ -311,21 +564,20 @@ import { APPS } from '../data/apps';
     color: var(--ink-muted);
   }
 
-  .apps-grid {
+  .workbench-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
+    gap: 20px;
   }
 
-  .app-card {
-    padding: 26px;
+  .wb-card {
+    padding: 24px;
     display: flex;
     flex-direction: column;
-    position: relative;
     min-width: 0;
   }
 
-  .app-card-meta {
+  .wb-meta {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -336,44 +588,30 @@ import { APPS } from '../data/apps';
     border-bottom: 1px solid var(--border);
   }
 
-  .app-identity {
-    display: flex;
+  .wb-spark {
+    display: inline-flex;
     align-items: center;
-    gap: 14px;
-    min-width: 0;
-    margin-bottom: 16px;
+    gap: 7px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink);
   }
 
-  .app-logo {
-    width: 52px;
-    height: 52px;
-    border-radius: 14px;
-    object-fit: cover;
-    border: 1px solid var(--border);
-    background: var(--bg-tinted);
+  .wb-spark::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--app-accent);
     flex-shrink: 0;
   }
 
-  .app-status {
-    display: block;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--sage);
+  :global([data-theme="dark"]) .wb-spark::before {
+    background: var(--app-accent-dark);
   }
 
-  .app-title {
-    font-size: 1.32rem;
-  }
-
-  .app-title-link {
-    text-decoration: none;
-  }
-
-  .app-title-link:hover {
-    color: var(--accent);
-  }
-
-  .app-platform {
+  .wb-status {
     font-family: var(--font-mono);
     font-size: 11px;
     padding: 3px 9px;
@@ -383,108 +621,82 @@ import { APPS } from '../data/apps';
     white-space: nowrap;
   }
 
-  .app-subtitle {
-    margin: 0 0 10px;
-    font-weight: 600;
-    font-size: 15.5px;
-    color: var(--ink);
-    line-height: 1.4;
-  }
-
-  .app-summary {
-    margin: 0 0 18px;
-    font-size: 14.5px;
-    color: var(--ink-soft);
-    line-height: 1.62;
-  }
-
-  .app-highlights {
-    list-style: none;
-    padding: 16px 0 0;
-    margin: auto 0 22px;
-    border-top: 1px solid var(--border);
+  .wb-identity {
     display: flex;
-    flex-direction: column;
-    gap: 8px;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+    min-width: 0;
   }
 
-  .app-highlights li {
-    position: relative;
-    padding-left: 16px;
-    font-size: 13.5px;
-    color: var(--ink-soft);
-    line-height: 1.45;
+  .wb-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    background: var(--bg-tinted);
+    flex-shrink: 0;
   }
 
-  .app-highlights li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 8px;
-    width: 6px;
-    height: 6px;
-    border-radius: 999px;
-    background: var(--app-accent);
+  .wb-title {
+    font-size: 1.25rem;
   }
 
-  :global([data-theme="dark"]) .app-highlights li::before {
-    background: var(--app-accent-dark);
+  .wb-title-link {
+    text-decoration: none;
   }
 
-  .app-card-foot {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .app-btn {
-    padding: 10px 16px;
-    font-size: 13.5px;
-  }
-
-  /* Craft Principles */
-  .principles-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 28px;
-  }
-
-  .principle-item {
-    padding-top: 20px;
-    border-top: 1px solid var(--border-strong);
-  }
-
-  .principle-num {
-    display: inline-block;
-    font-family: var(--font-mono);
-    font-size: 12.5px;
-    font-weight: 600;
+  .wb-title-link:hover {
     color: var(--accent);
-    margin-bottom: 10px;
   }
 
-  .principle-item p {
-    margin: 10px 0 0;
-    font-size: 15px;
+  .wb-sub {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.35;
+  }
+
+  .wb-blurb {
+    margin: 0 0 20px;
+    font-size: 14.5px;
+    line-height: 1.62;
     color: var(--ink-soft);
   }
 
-  /* About Banner */
-  .about-banner {
-    padding: clamp(28px, 4vw, 44px);
+  .wb-foot {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 28px;
     flex-wrap: wrap;
+    gap: 10px;
   }
 
-  .about-banner-copy {
-    max-width: 660px;
+  .wb-ext {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    text-decoration: none;
+    transition: color 0.2s ease;
   }
 
-  .about-banner-copy p.lead {
-    margin-top: 12px;
+  .wb-ext:hover {
+    color: var(--accent);
+  }
+
+  @media (max-width: 1020px) {
+    .bento-tile--wide,
+    .bento-tile--narrow {
+      grid-column: span 12;
+    }
+
+    .traits-list {
+      grid-template-columns: repeat(3, 1fr);
+    }
   }
 
   @media (max-width: 980px) {
@@ -492,17 +704,18 @@ import { APPS } from '../data/apps';
       grid-template-columns: 1fr;
     }
 
-    .apps-grid {
+    .workbench-grid {
       grid-template-columns: 1fr;
-    }
-
-    .principles-grid {
-      grid-template-columns: 1fr;
-      gap: 22px;
     }
 
     .studio-stamp {
       align-items: flex-start;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .traits-list {
+      grid-template-columns: 1fr;
     }
   }
 </style>

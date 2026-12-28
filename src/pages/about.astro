@@ -2,11 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../data/site';
 import { ANIME_SHELF } from '../data/anime';
+import { NOW_DESK } from '../data/now';
 ---
 
 <BaseLayout
   title={`About — ${SITE.name} (${SITE.brand})`}
-  description={`About ${SITE.name}: ${SITE.role}, forever a student & builder behind ${SITE.brand}, and an illustrated anime shelf featuring One Piece, Your Name, and Weathering with You.`}
+  description={`About ${SITE.name}: ${SITE.role}, career chapters from TL to EM, AI-first craft, driving & animal shelter volunteering, and an illustrated anime shelf.`}
 >
   <!-- ABOUT HERO -->
   <section class="about-hero">
@@ -16,9 +17,8 @@ import { ANIME_SHELF } from '../data/anime';
         <h1>Forever a student, curious by nature, builder at heart.</h1>
         <p class="lead about-lead">
           I’m <strong>{SITE.name}</strong> — an <strong>{SITE.role}</strong> based in {SITE.location}.
-          Before stepping into engineering management, I spent over seven years as a hands-on software engineer.
-          Moving into leadership changed my day-to-day craft, not my curiosity: I still love unpacking messy
-          real-world problems, thinking carefully through every edge case, and shipping clean software from scratch.
+          I love creating solutions whenever I spot a real problem, stepping back to look calmly at the big
+          picture, and building thoughtfully with AI-first tools and clean engineering craft.
         </p>
       </div>
 
@@ -50,6 +50,63 @@ import { ANIME_SHELF } from '../data/anime';
     </div>
   </section>
 
+  <!-- CAREER CHAPTERS & LEADERSHIP PHILOSOPHY -->
+  <section class="section section--bordered">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">The Journey</p>
+        <h2>From full-stack engineer &amp; Tech Lead to Engineering Manager.</h2>
+      </div>
+
+      <div class="chapters-grid">
+        {SITE.chapters.map((ch) => (
+          <article class="chapter-card card">
+            <div class="chapter-head">
+              <span class="chapter-num">{ch.num}</span>
+              <span class="chapter-label">{ch.label}</span>
+            </div>
+            <h3>{ch.title}</h3>
+            <p>{ch.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- LIFE BEYOND CODE -->
+  <section class="section section--bordered">
+    <div class="container life-grid">
+      <div>
+        <p class="eyebrow eyebrow--accent">Life Beyond the Screen</p>
+        <h2>Open roads, animal shelters, music &amp; books.</h2>
+        <div class="life-motto card">
+          <blockquote>{NOW_DESK.motto.quote}</blockquote>
+          <span>{NOW_DESK.motto.source}</span>
+        </div>
+      </div>
+
+      <div class="life-prose">
+        <p>
+          When I step away from laptops and architecture docs, I love being out on the road. I don’t have a single
+          preferred kind of destination — what I love most is <strong>driving itself</strong>, having taken the wheel
+          through <strong>mountains, beaches, forests, and deserts</strong>.
+        </p>
+        <p>
+          Closer to home in Bangalore, I spend my downtime listening to music, reading, diving into new anime, and
+          volunteering for <strong>community service in local animal shelters</strong>. Staying connected to real
+          people, animals, and everyday life is what keeps me grounded — and usually where the best app ideas quietly
+          show up.
+        </p>
+
+        <div class="life-tags">
+          {SITE.hobbies.map((hobby) => (
+            <span class="tag">{hobby}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- THE VG.LIFE.APPS STORY -->
   <section class="section section--bordered">
     <div class="container story-grid">
@@ -61,20 +118,20 @@ import { ANIME_SHELF } from '../data/anime';
       <div class="story-prose">
         <p>
           <strong>vg</strong> stands for my initials, and <strong>{SITE.brand}</strong> is my personal indie workshop.
-          None of the apps here started as a startup pitch or a trend-chasing experiment — each one started with a
-          conversation in everyday life.
+          None of the apps here started as a pitch deck — each one started when I noticed a real problem worth solving.
         </p>
         <p>
-          <a href="/apps/bloom-bump"><strong>Bloom &amp; Bump</strong></a> began when a friend told me how hard it was
-          to keep track of her daily pregnancy hydration, nutrition, and exercise goals without getting buried in clinical charts.
-          <a href="/apps/wanderers-ledger"><strong>Wanderer’s Ledger</strong></a> came out of my own travels, when tracking
-          spends across trips and hanging onto physical receipts kept getting in the way of enjoying the journey.
+          <a href="/apps/bloom-bump"><strong>Bloom &amp; Bump</strong></a> began when a friend shared how hard it was
+          to track her daily pregnancy goals of hydration, nutrition, and exercise without feeling overwhelmed.
+          <a href="/apps/wanderers-ledger"><strong>Wanderer’s Ledger</strong></a> came out of my own travels, when
+          keeping track of trip spends and physical receipts kept getting in the way of enjoying the journey.
           And <a href="/apps/securopass"><strong>SecuroPass</strong></a> was born when my wife asked for an offline-first
-          password manager with a very specific set of features that respected her privacy without making her memorize yet another master password.
+          password app with a very specific feature set — no vendor cloud, no master password to memorize, just calm
+          everyday security.
         </p>
         <p>
-          I believe good engineering shows up in the quiet details: working reliably in airplane mode, never sending private
-          life data to unnecessary third-party servers, and sweating the little UX moments until an app feels calm to open every day.
+          Right now, I’m actively observing how each app behaves in real daily use and steadily polishing the rough edges —
+          always looking at the big picture while respecting the user’s privacy and attention.
         </p>
       </div>
     </div>
@@ -84,7 +141,10 @@ import { ANIME_SHELF } from '../data/anime';
   <section class="section section--bordered" id="anime-shelf">
     <div class="container">
       <div class="section-header">
-        <p class="eyebrow eyebrow--accent">Otaku Corner · アニメ棚</p>
+        <p class="eyebrow eyebrow--accent">
+          <span>Otaku Corner ·</span>
+          <span class="nowrap">アニメ棚</span>
+        </p>
         <h2>The Anime Shelf.</h2>
         <p class="lead">{ANIME_SHELF.intro}</p>
       </div>
@@ -93,7 +153,7 @@ import { ANIME_SHELF } from '../data/anime';
         {ANIME_SHELF.allTimeFavorites.map((item) => (
           <article class="anime-card card">
             <div class="anime-art">
-              <img src={item.art} alt={item.artAlt} decoding="async" />
+              <img src={item.art} alt={item.artAlt} />
               <span class="anime-jp-tag">{item.japaneseTitle}</span>
             </div>
 
@@ -198,14 +258,78 @@ import { ANIME_SHELF } from '../data/anime';
     text-decoration: underline;
   }
 
-  /* Story */
+  /* Career Chapters */
+  .chapters-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .chapter-card {
+    padding: 28px;
+  }
+
+  .chapter-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .chapter-num {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .chapter-label {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--sage);
+  }
+
+  .chapter-card p {
+    margin: 12px 0 0;
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--ink-soft);
+  }
+
+  /* Life Beyond Code */
+  .life-grid,
   .story-grid {
     display: grid;
-    grid-template-columns: 0.72fr 1.28fr;
+    grid-template-columns: 0.78fr 1.22fr;
     gap: clamp(24px, 5vw, 56px);
     align-items: start;
   }
 
+  .life-motto {
+    margin-top: 24px;
+    padding: 20px 22px;
+    background: var(--bg-tinted);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .life-motto blockquote {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-style: italic;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .life-motto span {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .life-prose,
   .story-prose {
     display: flex;
     flex-direction: column;
@@ -215,8 +339,16 @@ import { ANIME_SHELF } from '../data/anime';
     color: var(--ink-soft);
   }
 
+  .life-prose p,
   .story-prose p {
     margin: 0;
+  }
+
+  .life-tags {
+    padding-top: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
   }
 
   .story-prose a {
@@ -355,6 +487,8 @@ import { ANIME_SHELF } from '../data/anime';
 
   @media (max-width: 960px) {
     .about-hero-grid,
+    .chapters-grid,
+    .life-grid,
     .story-grid,
     .anime-grid,
     .watching-grid {

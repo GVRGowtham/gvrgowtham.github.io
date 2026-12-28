@@ -5,11 +5,11 @@ export const SITE = {
   role: 'Engineering Manager at Google',
   tagline: 'Forever a student & builder.',
   location: 'Bangalore, India',
-  headline: 'Building quiet, thoughtful apps for real-life moments.',
+  headline: "Hi, I'm Venkat — engineering leader by day, curious builder always.",
   intro:
-    "I'm Venkat Raman — an Engineering Manager at Google based in Bangalore, and forever a student and builder at heart. After 7+ years as a hands-on engineer, I still love sitting down with a real-world annoyance, thinking through every edge case, and crafting calm, privacy-respecting apps under my indie workshop, vg.life.apps.",
+    'After 7+ years as a full-stack engineer and Tech Lead, I stepped into engineering management to scale my impact — and discovered I enjoy the other side of the coin just as much. When I spot a real-world problem, I still reach for code, AI-first tools, and a calm look at the big picture.',
   brandStory:
-    'vg stands for my initials. vg.life.apps is my personal indie workshop — a quiet corner where everyday problems shared by friends, family, and my own travels turn into offline-first software polished enough to share.',
+    'vg stands for my initials. I create solutions when I see a problem — these three apps started from real moments with a friend, my own travels, and my wife, then grew into calm offline-first software.',
   email: 'vg.life.apps@gmail.com',
   links: {
     github: 'https://github.com/GVRGowtham',
@@ -21,24 +21,50 @@ export const SITE = {
   },
   disclaimer:
     'Personal projects built independently under vg.life.apps — views and apps are my own.',
-  principles: [
+  leadershipTraits: [
+    {
+      title: 'Step Back & See the Big Picture',
+      detail:
+        'Stay calm, zoom out before jumping in, and navigate ambiguity steadily — I even thrive under pressure when it counts.',
+    },
+    {
+      title: 'AI-First Craft',
+      detail:
+        'Deeply excited by AI-first development — both using AI to build smarter and designing AI right into the solution.',
+    },
+    {
+      title: 'Multiplier Mindset',
+      detail:
+        'Transitioned from TL and full-stack engineering to EM to scale impact through people, clarity, and trust.',
+    },
+  ],
+  hobbies: ['Travel & Driving', 'Anime', 'Music', 'Reading', 'Animal Shelters'],
+  offTheClock:
+    "Give me a steering wheel and an open road — I've driven across mountains, beaches, forests, and deserts with no single favorite terrain. Back in Bangalore, I recharge with music, reading, anime, and spending time doing community service at local animal shelters.",
+  chapters: [
     {
       num: '01',
-      title: 'Born from Real Life',
-      description:
-        'Every app starts with a real person and a genuine friction point — never a feature checklist chasing trends.',
+      label: '7+ Years · Hands-On Craft',
+      title: 'Full-Stack Engineer & Tech Lead',
+      body: 'Spent over seven years building end-to-end across web and mobile systems, eventually stepping into Tech Lead responsibilities. That season shaped how I approach every problem today: stay curious, think carefully through trade-offs, and sweat the details users actually feel.',
     },
     {
       num: '02',
-      title: 'Offline-First & Private',
-      description:
-        'Your memories, health logs, and passwords belong on your device or in your own personal Google Drive — never on third-party servers.',
+      label: 'Scaling Impact · Bangalore',
+      title: 'Engineering Manager at Google',
+      body: 'I moved into engineering management when I realized leading a team lets you scale your impact and create a true multiplier effect. What surprised me most was discovering that the other side of the coin — mentoring, unblocking, and shaping direction — is just as deeply enjoyable as writing code.',
     },
     {
       num: '03',
-      title: 'Thought Through, End to End',
-      description:
-        'Curious by nature and methodical in solutioning — sweating the quiet details like biometric grace windows, airplane-mode UX, and zero-clutter screens.',
+      label: 'Operating Mindset',
+      title: 'Calm in the Big Picture',
+      body: 'My instinct when things get noisy is simple: take a step back, think calmly, and always look at the big picture. I actually thrive in high-pressure moments when clarity matters most — whether guiding a team through a tricky launch or debugging an edge case at midnight.',
+    },
+    {
+      num: '04',
+      label: 'Forever a Student',
+      title: 'AI-First Development & Personal Building',
+      body: 'Management never turned off my urge to build. Today I’m energized by AI-first development — using AI to amplify how software gets crafted and embedding practical, privacy-friendly AI straight into apps like Wanderer’s Ledger.',
     },
   ],
 } as const;

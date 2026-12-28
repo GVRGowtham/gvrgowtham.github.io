@@ -20,6 +20,9 @@ export interface AppItem {
   slug: string;
   name: string;
   subtitle: string;
+  spark: string;
+  shortStatus: string;
+  workbenchBlurb: string;
   status: string;
   version?: string;
   platform: string;
@@ -46,6 +49,10 @@ export const APPS: AppItem[] = [
     slug: 'bloom-bump',
     name: 'Bloom & Bump',
     subtitle: 'Gentle pregnancy care, shared with your circle.',
+    spark: 'Built for a friend',
+    shortStatus: 'Closed Beta',
+    workbenchBlurb:
+      'Started when a friend struggled to track daily pregnancy hydration, nutrition, and movement without noisy trackers — now a calm wellness companion with a private family circle.',
     status: 'Android Closed Beta',
     version: 'v3.9.8',
     platform: 'Android',
@@ -149,6 +156,10 @@ export const APPS: AppItem[] = [
     slug: 'wanderers-ledger',
     name: "Wanderer's Ledger",
     subtitle: 'Every mile, every stamp, every memory — kept offline.',
+    spark: 'Born from my travels',
+    shortStatus: 'Early Access',
+    workbenchBlurb:
+      'Built when tracking trip spends and physical receipts kept interrupting the joy of traveling — evolved into an offline travelogue with a Scratch-Map and on-device AI.',
     status: 'Android Early Access',
     version: 'v0.15',
     platform: 'Android',
@@ -252,6 +263,10 @@ export const APPS: AppItem[] = [
     slug: 'securopass',
     name: 'SecuroPass',
     subtitle: 'Passwords that stay yours.',
+    spark: 'Built for my wife',
+    shortStatus: 'Open Source',
+    workbenchBlurb:
+      'Born when my wife wanted an offline-first password manager with fingerprint unlock, no master password to memorize, and opaque personal Drive backups — open-sourced under GPL-3.0.',
     status: 'Open Source · GPL-3.0',
     version: 'Android 9+',
     platform: 'Android (Kotlin)',
