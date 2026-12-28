@@ -111,6 +111,132 @@ const ogImageUrl = new URL(ogImage, Astro.site ?? 'https://gvrgowtham.github.io'
         window.addEventListener('resize', () => {
           if (window.innerWidth > 760) closeMobileNav();
         });
+
+        // Active navigation highlighting (hash-aware + smooth scroll spy)
+        const navItems = document.querySelectorAll('[data-nav]');
+        const pathname = window.location.pathname;
+        const isHome = pathname === '/' || pathname === '' || pathname === '/index.html';
+        const defaultNav = pathname.startsWith('/about')
+          ? 'about'
+          : pathname.startsWith('/apps')
+            ? 'workbench'
+            : isHome
+              ? 'home'
+              : '';
+
+        const workbenchEl = document.getElementById('workbench');
+        const contactEl = document.getElementById('contact');
+        let pinnedNav = '';
+        let lockUntil = 0;
+
+        function setActiveNav(key) {
+          navItems.forEach((el) => {
+            const isMatch = el.getAttribute('data-nav') === key;
+            el.classList.toggle('active', isMatch);
+            if (isMatch) {
+              el.setAttribute('aria-current', key === 'contact' || (isHome && key === 'workbench') ? 'location' : 'page');
+            } else {
+              el.removeAttribute('aria-current');
+            }
+          });
+        }
+
+        function computeActiveFromScroll() {
+          if (Date.now() < lockUntil && pinnedNav) return;
+
+          const scrollBottom = window.innerHeight + window.scrollY;
+          const docHeight = document.documentElement.scrollHeight;
+          const atBottom = scrollBottom >= docHeight - 36;
+          const contactTop = contactEl ? contactEl.getBoundingClientRect().top : Infinity;
+
+          if (pinnedNav === 'workbench' && workbenchEl) {
+            const wbRect = workbenchEl.getBoundingClientRect();
+            if (wbRect.top <= 240 && wbRect.bottom > 120) {
+              setActiveNav('workbench');
+              return;
+            }
+          }
+
+          if (atBottom || contactTop <= window.innerHeight * 0.45) {
+            setActiveNav('contact');
+            return;
+          }
+
+          if (isHome && workbenchEl) {
+            const wbTop = workbenchEl.getBoundingClientRect().top;
+            if (wbTop <= 220) {
+              setActiveNav('workbench');
+              return;
+            }
+          }
+
+          setActiveNav(defaultNav);
+        }
+
+        function syncFromHash() {
+          const hash = window.location.hash;
+          if (hash === '#contact' && contactEl) {
+            pinnedNav = 'contact';
+            lockUntil = Date.now() + 700;
+            setActiveNav('contact');
+            return;
+          }
+          if (hash === '#workbench' && workbenchEl) {
+            pinnedNav = 'workbench';
+            lockUntil = Date.now() + 700;
+            setActiveNav('workbench');
+            return;
+          }
+          pinnedNav = '';
+          computeActiveFromScroll();
+        }
+
+        navItems.forEach((el) => {
+          el.addEventListener('click', (e) => {
+            const key = el.getAttribute('data-nav');
+            if (key === 'home' && isHome) {
+              e.preventDefault();
+              pinnedNav = '';
+              lockUntil = Date.now() + 700;
+              if (window.location.hash) {
+                history.replaceState(null, '', '/');
+              }
+              setActiveNav('home');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (key === 'workbench' && isHome && workbenchEl) {
+              pinnedNav = 'workbench';
+              lockUntil = Date.now() + 700;
+              setActiveNav('workbench');
+            } else if (key === 'contact' && contactEl) {
+              pinnedNav = 'contact';
+              lockUntil = Date.now() + 700;
+              setActiveNav('contact');
+            }
+          });
+        });
+
+        // Clear pinned override once the user manually scrolls
+        const clearPinOnManualScroll = () => {
+          if (Date.now() >= lockUntil) pinnedNav = '';
+        };
+        window.addEventListener('wheel', clearPinOnManualScroll, { passive: true });
+        window.addEventListener('touchmove', clearPinOnManualScroll, { passive: true });
+
+        let ticking = false;
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(() => {
+              computeActiveFromScroll();
+              ticking = false;
+            });
+          },
+          { passive: true }
+        );
+        window.addEventListener('hashchange', syncFromHash);
+        syncFromHash();
       })();
     </script>
   </body>

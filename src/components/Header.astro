@@ -22,10 +22,10 @@ const isHomeActive = currentPath === '/' || currentPath === '';
     </a>
 
     <nav class="nav-links" aria-label="Primary navigation">
-      <a href="/" class:list={['nav-link', { active: isHomeActive }]}>Home</a>
-      <a href="/#workbench" class:list={['nav-link', { active: isAppsActive }]}>Workbench</a>
-      <a href="/about" class:list={['nav-link', { active: isAboutActive }]}>About</a>
-      <a href="/#contact" class="nav-link">Contact</a>
+      <a href="/" data-nav="home" class:list={['nav-link', { active: isHomeActive }]}>Home</a>
+      <a href="/#workbench" data-nav="workbench" class:list={['nav-link', { active: isAppsActive }]}>Workbench</a>
+      <a href="/about" data-nav="about" class:list={['nav-link', { active: isAboutActive }]}>About</a>
+      <a href="#contact" data-nav="contact" class="nav-link">Contact</a>
     </nav>
 
     <div class="header-actions">
@@ -76,12 +76,13 @@ const isHomeActive = currentPath === '/' || currentPath === '';
 
   <div id="mobile-nav" class="mobile-nav" hidden>
     <div class="container mobile-nav-inner">
-      <a href="/" class:list={['mobile-link', { active: isHomeActive }]}>Home</a>
-      <a href="/apps/bloom-bump" class="mobile-link">Bloom &amp; Bump</a>
-      <a href="/apps/wanderers-ledger" class="mobile-link">Wanderer's Ledger</a>
-      <a href="/apps/securopass" class="mobile-link">SecuroPass</a>
-      <a href="/about" class:list={['mobile-link', { active: isAboutActive }]}>About &amp; Anime Shelf</a>
-      <a href="/#contact" class="mobile-link">Contact</a>
+      <a href="/" data-nav="home" class:list={['mobile-link', { active: isHomeActive }]}>Home</a>
+      <a href="/#workbench" data-nav="workbench" class:list={['mobile-link', { active: isAppsActive }]}>Workbench</a>
+      <a href="/apps/bloom-bump" class:list={['mobile-link', { active: currentPath.startsWith('/apps/bloom-bump') }]}>Bloom &amp; Bump</a>
+      <a href="/apps/wanderers-ledger" class:list={['mobile-link', { active: currentPath.startsWith('/apps/wanderers-ledger') }]}>Wanderer's Ledger</a>
+      <a href="/apps/securopass" class:list={['mobile-link', { active: currentPath.startsWith('/apps/securopass') }]}>SecuroPass</a>
+      <a href="/about" data-nav="about" class:list={['mobile-link', { active: isAboutActive }]}>About &amp; Anime Shelf</a>
+      <a href="#contact" data-nav="contact" class="mobile-link">Contact</a>
     </div>
   </div>
 </header>
