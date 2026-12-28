@@ -23,128 +23,283 @@ import { ANIME_SHELF } from '../data/anime';
     <span class="buddy-flip" id="buddy-flip">
       <svg
         class="buddy-svg"
-        width="62"
-        height="50"
-        viewBox="0 0 92 74"
+        width="72"
+        height="58"
+        viewBox="0 0 140 112"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
       >
-        <!-- Soft ground shadow -->
-        <ellipse class="buddy-shadow" cx="44" cy="67" rx="24" ry="4.2" fill="rgba(23, 20, 18, 0.22)" />
+        <defs>
+          <radialGradient id="pochita-coat" cx="44%" cy="28%" r="68%" fx="40%" fy="24%">
+            <stop offset="0%" stop-color="#FFA563" />
+            <stop offset="48%" stop-color="#F17837" />
+            <stop offset="86%" stop-color="#D95B24" />
+            <stop offset="100%" stop-color="#BC4619" />
+          </radialGradient>
+          <linearGradient id="pochita-paw" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#E4692D" />
+            <stop offset="100%" stop-color="#B9451A" />
+          </linearGradient>
+          <linearGradient id="pochita-steel" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#EFF3F5" />
+            <stop offset="42%" stop-color="#B7C2C8" />
+            <stop offset="78%" stop-color="#7D8990" />
+            <stop offset="100%" stop-color="#58636A" />
+          </linearGradient>
+          <linearGradient id="pochita-grip" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#4A423E" />
+            <stop offset="45%" stop-color="#292220" />
+            <stop offset="100%" stop-color="#191412" />
+          </linearGradient>
+        </defs>
 
-        <!-- Pull-cord tail (wags happily) -->
-        <g class="buddy-tail">
+        <!-- Soft grounded shadow -->
+        <ellipse class="p-shadow" cx="65" cy="102" rx="37" ry="5.5" fill="rgba(23, 17, 14, 0.25)" />
+
+        <!-- AWAKE: Perky wagging pull-cord tail -->
+        <g class="p-tail-awake">
+          <circle cx="29" cy="69" r="3.4" fill="#3B3431" stroke="#221712" stroke-width="1.8" />
+          <path d="M 28 69 C 16 68, 12 58, 16 48" stroke="#221712" stroke-width="3.2" stroke-linecap="round" fill="none" />
           <path
-            d="M 21 44 C 13 43, 10 38, 12 32"
-            stroke="#2A201C"
-            stroke-width="2.6"
-            stroke-linecap="round"
+            d="M 16 33 L 5.5 48.5 C 4.7 49.8, 5.6 51.5, 7.2 51.5 L 24.8 51.5 C 26.4 51.5, 27.3 49.8, 26.5 48.5 Z"
+            fill="url(#pochita-grip)"
+            stroke="#221712"
+            stroke-width="2.2"
+            stroke-linejoin="round"
           />
-          <polygon
-            points="12,24 6,34 18,34"
-            fill="#E8EDF0"
-            stroke="#2A201C"
+          <path
+            d="M 16 39.2 L 10.6 47.4 L 21.4 47.4 Z"
+            fill="#FAF6EE"
+            fill-opacity="0.22"
+            stroke="#221712"
+            stroke-width="1.5"
+            stroke-linejoin="round"
+          />
+        </g>
+
+        <!-- SLEEPING: Relaxed pull-cord tail resting gently on the floor -->
+        <g class="p-tail-sleep">
+          <circle cx="29" cy="83" r="3.2" fill="#3B3431" stroke="#221712" stroke-width="1.8" />
+          <path d="M 28 84 C 21 89, 17 95, 19 98" stroke="#221712" stroke-width="3.0" stroke-linecap="round" fill="none" />
+          <path
+            d="M 17 91 L 5 96.5 C 3.7 97.1, 4.1 99.1, 5.5 99.5 L 21.2 101.8 C 22.6 102, 23.8 100.6, 23.2 99.3 Z"
+            fill="url(#pochita-grip)"
+            stroke="#221712"
             stroke-width="2.1"
             stroke-linejoin="round"
           />
-        </g>
-
-        <!-- Back paws -->
-        <g class="paw-pair-b">
-          <rect x="28" y="54" width="9" height="11" rx="4.5" fill="#CF6234" stroke="#2A201C" stroke-width="2.1" />
-          <rect x="52" y="54" width="9" height="11" rx="4.5" fill="#CF6234" stroke="#2A201C" stroke-width="2.1" />
-        </g>
-
-        <!-- Top carry handle on back -->
-        <path
-          d="M 33 25 C 33 17, 54 17, 54 25"
-          stroke="#2A201C"
-          stroke-width="4.2"
-          stroke-linecap="round"
-          fill="none"
-        />
-        <path
-          d="M 35 24 C 35 19, 52 19, 52 24"
-          stroke="#4F443E"
-          stroke-width="1.4"
-          stroke-linecap="round"
-          fill="none"
-        />
-
-        <!-- Chubby warm tangerine-terracotta body -->
-        <g class="buddy-body">
           <path
-            d="M 22 44 C 21 31, 31 23, 47 23 C 62 23, 69 31, 69 44 C 69 55, 60 60, 45 60 C 30 60, 22 55, 22 44 Z"
-            fill="#E47743"
-            stroke="#2A201C"
+            d="M 15.8 94.6 L 10 97.4 L 19 98.8 Z"
+            fill="#FAF6EE"
+            fill-opacity="0.2"
+            stroke="#221712"
+            stroke-width="1.3"
+            stroke-linejoin="round"
+          />
+        </g>
+
+        <!-- AWAKE: Standing far-side paws -->
+        <g class="p-paw-back">
+          <path
+            d="M 39 81 L 39 94 C 39 97.8, 42.2 99.5, 45.8 99.5 C 49.4 99.5, 51.8 97.6, 51.8 94 L 51.8 81 Z"
+            fill="url(#pochita-paw)"
+            stroke="#221712"
             stroke-width="2.3"
             stroke-linejoin="round"
           />
-          <!-- Warm sunlit top highlight -->
+          <path d="M 45.5 96 L 45.5 99.2" stroke="#221712" stroke-width="1.5" stroke-linecap="round" />
           <path
-            d="M 31 29 C 38 25.5, 51 25.5, 59 29.5"
-            stroke="#F6AD7B"
-            stroke-width="2.6"
-            stroke-linecap="round"
-            opacity="0.72"
+            d="M 74 81 L 74 94 C 74 97.8, 77.2 99.5, 80.8 99.5 C 84.4 99.5, 86.8 97.6, 86.8 94 L 86.8 81 Z"
+            fill="url(#pochita-paw)"
+            stroke="#221712"
+            stroke-width="2.3"
+            stroke-linejoin="round"
           />
+          <path d="M 80.5 96 L 80.5 99.2" stroke="#221712" stroke-width="1.5" stroke-linecap="round" />
+        </g>
 
-          <!-- Cute little rounded ears -->
-          <ellipse cx="38" cy="26" rx="4.5" ry="3.2" fill="#E47743" stroke="#2A201C" stroke-width="2" />
-          <ellipse cx="55" cy="26" rx="4.5" ry="3.2" fill="#E47743" stroke="#2A201C" stroke-width="2" />
-
-          <!-- Iconic chibi forehead chainsaw blade -->
-          <g class="buddy-blade">
-            <path
-              d="M 66 34 L 83 31 C 86.5 30.6, 88 33.2, 87.5 35.8 C 87 38.4, 84.8 39.8, 81.5 39.8 L 66 40 Z"
-              fill="#E4EAEC"
-              stroke="#2A201C"
-              stroke-width="2.1"
-              stroke-linejoin="round"
-            />
-            <!-- Little saw teeth notches -->
-            <path
-              d="M 70 32.5 L 72 30.5 L 74 32.2 M 76 31.8 L 78 29.9 L 80 31.5 M 71 40.2 L 73 42 L 75 40.1 M 77 40 L 79 41.8 L 81 39.9"
-              stroke="#2A201C"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-            <line x1="69" y1="36" x2="82" y2="35.3" stroke="#9EAAB0" stroke-width="1.6" stroke-linecap="round" />
-          </g>
-
-          <!-- Awake expressive eyes -->
-          <g class="buddy-eyes-awake">
-            <circle cx="53" cy="40" r="3.4" fill="#221916" />
-            <circle cx="63.5" cy="40.2" r="3.2" fill="#221916" />
-            <circle cx="54.1" cy="38.8" r="1.2" fill="#FFFDF8" />
-            <circle cx="64.5" cy="39" r="1.1" fill="#FFFDF8" />
-          </g>
-
-          <!-- Sleepy closed eyes (shown when napping) -->
-          <g class="buddy-eyes-sleep">
-            <path d="M 49.5 40.5 Q 53 43.2 56.5 40.5" stroke="#221916" stroke-width="2.1" stroke-linecap="round" fill="none" />
-            <path d="M 60.5 40.7 Q 63.5 43.2 66.5 40.7" stroke="#221916" stroke-width="2.1" stroke-linecap="round" fill="none" />
-          </g>
-
-          <!-- Rosy cheeks & happy :3 mouth -->
-          <ellipse cx="48.5" cy="44.8" rx="2.6" ry="1.5" fill="#F29E84" opacity="0.75" />
-          <ellipse cx="66" cy="45" rx="2.2" ry="1.4" fill="#F29E84" opacity="0.75" />
+        <!-- Main Body + Handle + Chainsaw + Face (lowers snugly onto floor when sleeping) -->
+        <g class="p-body-group">
+          <!-- Chunky authentic chainsaw top carry handle -->
           <path
-            d="M 55.5 45.2 Q 57.5 47.4 59.5 45.2 Q 61.5 47.4 63.3 45.2"
-            stroke="#2A201C"
-            stroke-width="1.8"
+            d="M 38 41 L 41 25.5 C 42 21.2, 45.5 19, 50.5 19 L 74.5 19 C 79.5 19, 82.8 21.8, 84 26.5 L 86.5 36.5"
+            stroke="#221712"
+            stroke-width="9.5"
             stroke-linecap="round"
             stroke-linejoin="round"
             fill="none"
           />
+          <path
+            d="M 38 41 L 41 25.5 C 42 21.2, 45.5 19, 50.5 19 L 74.5 19 C 79.5 19, 82.8 21.8, 84 26.5 L 86.5 36.5"
+            stroke="url(#pochita-grip)"
+            stroke-width="5.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+          />
+          <path d="M 47 17.8 L 76 17.8" stroke="#6E635E" stroke-width="1.4" stroke-linecap="round" opacity="0.7" />
+          <rect x="34.5" y="36" width="9" height="8" rx="2.5" fill="#2A2321" stroke="#221712" stroke-width="1.8" />
+
+          <!-- Stubby cute ears -->
+          <path d="M 60 36 C 58 29, 64 26.5, 68 32.5 Z" fill="#E96D30" stroke="#221712" stroke-width="2.2" stroke-linejoin="round" />
+          <path d="M 81 35 C 83 28.5, 89 29.5, 89.5 35.5 Z" fill="#F07838" stroke="#221712" stroke-width="2.2" stroke-linejoin="round" />
+
+          <!-- Bean-puppy torso & head -->
+          <path
+            d="M 28 65
+               C 27 48, 39 36, 61 35
+               C 73 34.5, 86 35, 95 42
+               C 103 48.5, 105.5 58.5, 103 69
+               C 100.5 79.5, 91 86, 74 86.5
+               C 56 87, 41 85.5, 33 78.5
+               C 29 75, 28 70.5, 28 65 Z"
+            fill="url(#pochita-coat)"
+            stroke="#221712"
+            stroke-width="2.5"
+            stroke-linejoin="round"
+          />
+
+          <!-- Warm upper back highlight + soft belly cel-shadow -->
+          <path d="M 41 44 C 52 39.5, 68 39, 82 42.5" stroke="#FFB87D" stroke-width="3.2" stroke-linecap="round" opacity="0.65" />
+          <path d="M 35 76 C 48 83.5, 76 84.5, 95 76.5" stroke="#B64217" stroke-width="4.5" stroke-linecap="round" opacity="0.36" />
+          <path d="M 47 64 C 41 67, 39 74, 42 80" stroke="#BA471A" stroke-width="1.8" stroke-linecap="round" opacity="0.45" fill="none" />
+
+          <!-- Angled forehead chainsaw assembly -->
+          <g class="p-blade-teeth">
+            <path
+              d="M 93 47.5 L 103 45.2 L 105.2 57 L 95 58.4 Z"
+              fill="#2C2624"
+              stroke="#221712"
+              stroke-width="2.1"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M 103 46.5 L 105.8 43.2 L 108.5 45.8
+                 L 111.5 42.4 L 114.2 45
+                 L 117.2 41.6 L 120 44.3
+                 L 123 41.2 L 125.6 43.8
+                 L 129.2 41.6 L 131.2 44.8
+                 L 135 45.8 L 133.4 49.4
+                 L 135.8 52.4 L 132.4 54.6
+                 L 130.6 58.2 L 127.2 56.8
+                 L 124.8 59.6 L 121.6 57.2
+                 L 118.8 60 L 115.6 57.6
+                 L 112.8 60.4 L 109.6 58
+                 L 106.8 60.8 L 104 57.8 Z"
+              fill="#3B4248"
+              stroke="#221712"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M 102 47.2 L 127.5 44.2 C 132.2 43.8, 134.8 46.8, 134.2 50.6 C 133.6 54.2, 130.6 56.6, 126.5 56.8 L 103.5 57.6 Z"
+              fill="url(#pochita-steel)"
+              stroke="#221712"
+              stroke-width="2.1"
+              stroke-linejoin="round"
+            />
+            <path d="M 107 52.4 L 124 50.6" stroke="#4D575E" stroke-width="1.8" stroke-linecap="round" />
+            <circle cx="128.5" cy="50.2" r="2.1" fill="#5A656C" stroke="#221712" stroke-width="1.2" />
+            <circle cx="106.5" cy="52.4" r="1.2" fill="#221712" />
+          </g>
+
+          <!-- Awake expressive eyes -->
+          <g class="p-eyes-awake">
+            <ellipse cx="78.5" cy="57.5" rx="5.1" ry="5.6" fill="#201613" />
+            <ellipse cx="77" cy="55.4" rx="2.0" ry="2.2" fill="#FFFDF8" />
+            <circle cx="80.6" cy="59.6" r="1.05" fill="#FFFDF8" opacity="0.88" />
+            <ellipse cx="96.2" cy="58.2" rx="4.3" ry="5.0" fill="#201613" />
+            <ellipse cx="94.9" cy="56.3" rx="1.7" ry="1.9" fill="#FFFDF8" />
+            <circle cx="97.8" cy="60.1" r="0.9" fill="#FFFDF8" opacity="0.88" />
+          </g>
+
+          <!-- Sleepy closed eyes -->
+          <g class="p-eyes-sleep">
+            <path d="M 73.2 58.2 Q 78.5 62.6 83.8 58.2" stroke="#221712" stroke-width="2.4" stroke-linecap="round" fill="none" />
+            <path d="M 91.8 58.8 Q 96.0 62.6 100.2 58.8" stroke="#221712" stroke-width="2.4" stroke-linecap="round" fill="none" />
+          </g>
+
+          <!-- Warm anime cheek blush -->
+          <ellipse cx="71.5" cy="64.5" rx="4" ry="2.1" fill="#FF9A8B" opacity="0.55" />
+          <ellipse cx="99.2" cy="64.8" rx="3.1" ry="1.8" fill="#FF9A8B" opacity="0.5" />
+
+          <!-- Mouth: happy :3 + tongue awake, soft smile asleep -->
+          <g class="p-mouth-awake">
+            <path
+              d="M 85.4 66.2 C 85.4 71.8, 91.6 71.8, 91.6 66.2 Z"
+              fill="#F28482"
+              stroke="#221712"
+              stroke-width="1.7"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M 82.8 65.2 Q 85.6 68.5 88.5 65.4 Q 91.2 68.5 94.0 65.4"
+              stroke="#221712"
+              stroke-width="2.1"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+            />
+          </g>
+          <g class="p-mouth-sleep">
+            <path d="M 84.5 66.2 Q 88.5 68.8 92.5 66.2" stroke="#221712" stroke-width="2.0" stroke-linecap="round" fill="none" />
+          </g>
         </g>
 
-        <!-- Front paws -->
-        <g class="paw-pair-a">
-          <rect x="34" y="55" width="9" height="11" rx="4.5" fill="#E47743" stroke="#2A201C" stroke-width="2.1" />
-          <rect x="57" y="55" width="9" height="11" rx="4.5" fill="#E47743" stroke="#2A201C" stroke-width="2.1" />
+        <!-- AWAKE: Standing near-side paws -->
+        <g class="p-paw-front">
+          <path
+            d="M 48 82 L 48 96 C 48 99.8, 51.4 101.6, 55.2 101.6 C 59 101.6, 61.5 99.6, 61.5 96 L 61.5 82 Z"
+            fill="url(#pochita-coat)"
+            stroke="#221712"
+            stroke-width="2.3"
+            stroke-linejoin="round"
+          />
+          <path d="M 54.8 97.6 L 54.8 101.2" stroke="#221712" stroke-width="1.5" stroke-linecap="round" />
+          <path
+            d="M 82 82 L 82 96 C 82 99.8, 85.4 101.6, 89.2 101.6 C 93 101.6, 95.5 99.6, 95.5 96 L 95.5 82 Z"
+            fill="url(#pochita-coat)"
+            stroke="#221712"
+            stroke-width="2.3"
+            stroke-linejoin="round"
+          />
+          <path d="M 88.8 97.6 L 88.8 101.2" stroke="#221712" stroke-width="1.5" stroke-linecap="round" />
+        </g>
+
+        <!-- SLEEPING: Cozy dog/cat folded paws tucked neatly along the floor -->
+        <g class="p-paws-folded">
+          <!-- Far front paw peeking softly forward under chin -->
+          <path
+            d="M 90 93.5 C 94 92.5, 102.5 92.5, 105.5 95.5 C 107.2 97.2, 106.2 100.5, 102 101 L 90 101 Z"
+            fill="url(#pochita-paw)"
+            stroke="#221712"
+            stroke-width="2.2"
+            stroke-linejoin="round"
+          />
+          <path d="M 101.5 96.6 L 104.2 98.2" stroke="#221712" stroke-width="1.4" stroke-linecap="round" />
+
+          <!-- Near front paw tucked cozily forward under chest -->
+          <path
+            d="M 73 92 C 77.5 90.5, 89 91, 93.5 94.5 C 96 96.4, 95 101.2, 89.8 101.6 L 74.5 101.4 C 71 101.2, 70 96, 73 92 Z"
+            fill="url(#pochita-coat)"
+            stroke="#221712"
+            stroke-width="2.3"
+            stroke-linejoin="round"
+          />
+          <path d="M 88.8 96.5 L 92 98.5" stroke="#221712" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M 85.5 98 L 88 100.8" stroke="#221712" stroke-width="1.4" stroke-linecap="round" />
+
+          <!-- Folded hind leg haunch & tucked back paw curled beside hip -->
+          <path
+            d="M 35 83.5 C 33 91, 37.5 100.2, 46.5 101.2 L 58.5 101.2 C 62.8 101.2, 64.2 96.2, 60.5 93.8 C 56.8 91.5, 51 92.2, 47.8 91.2 C 45.5 87.2, 42 82.8, 35 83.5 Z"
+            fill="url(#pochita-coat)"
+            stroke="#221712"
+            stroke-width="2.3"
+            stroke-linejoin="round"
+          />
+          <path d="M 41 87 C 43 91.5, 46 93.5, 50.5 93.5" stroke="#B64217" stroke-width="1.8" stroke-linecap="round" opacity="0.5" fill="none" />
+          <path d="M 57.5 96.6 L 60.5 98.6" stroke="#221712" stroke-width="1.4" stroke-linecap="round" />
         </g>
       </svg>
     </span>
@@ -310,39 +465,66 @@ import { ANIME_SHELF } from '../data/anime';
     transform: translateX(-50%) translateY(0) scale(1);
   }
 
-  /* Eyes: awake blink vs sleepy closed */
-  .buddy-eyes-awake {
+  /* Awake vs. Sleeping visibility (folded paws + resting tail when napping) */
+  .p-eyes-awake {
     transform-box: fill-box;
     transform-origin: center;
-    animation: buddyBlink 5s ease-in-out infinite;
+    animation: buddyBlink 4.8s ease-in-out infinite;
   }
 
-  .buddy-eyes-sleep {
+  .p-eyes-sleep,
+  .p-mouth-sleep,
+  .p-paws-folded,
+  .p-tail-sleep {
     display: none;
   }
 
-  .buddy-btn.is-sleeping .buddy-eyes-awake {
+  .buddy-btn.is-sleeping .p-eyes-awake,
+  .buddy-btn.is-sleeping .p-mouth-awake,
+  .buddy-btn.is-sleeping .p-paw-front,
+  .buddy-btn.is-sleeping .p-paw-back,
+  .buddy-btn.is-sleeping .p-tail-awake {
     display: none;
   }
 
-  .buddy-btn.is-sleeping .buddy-eyes-sleep {
+  .buddy-btn.is-sleeping .p-eyes-sleep,
+  .buddy-btn.is-sleeping .p-mouth-sleep,
+  .buddy-btn.is-sleeping .p-paws-folded,
+  .buddy-btn.is-sleeping .p-tail-sleep {
     display: block;
   }
 
-  /* Wake up when hovered even in dark mode! */
-  .buddy-btn.is-sleeping:hover .buddy-eyes-awake {
+  /* Peek awake happily when hovered or focused while curled up napping */
+  .buddy-btn.is-sleeping:hover .p-eyes-awake,
+  .buddy-btn.is-sleeping:focus-visible .p-eyes-awake,
+  .buddy-btn.is-sleeping:hover .p-mouth-awake,
+  .buddy-btn.is-sleeping:focus-visible .p-mouth-awake {
     display: block;
   }
 
-  .buddy-btn.is-sleeping:hover .buddy-eyes-sleep {
+  .buddy-btn.is-sleeping:hover .p-eyes-sleep,
+  .buddy-btn.is-sleeping:focus-visible .p-eyes-sleep,
+  .buddy-btn.is-sleeping:hover .p-mouth-sleep,
+  .buddy-btn.is-sleeping:focus-visible .p-mouth-sleep {
     display: none;
+  }
+
+  /* Shadow widens softly when loafed on the floor */
+  .p-shadow {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.35s ease;
+  }
+
+  .buddy-btn.is-sleeping .p-shadow {
+    transform: scaleX(1.16) translateY(-1px);
   }
 
   /* Floating sleepy Zzz */
   .buddy-zzz {
     position: absolute;
-    top: -12px;
-    right: 2px;
+    top: -10px;
+    right: 4px;
     pointer-events: none;
     display: none;
     font-family: var(--font-mono);
@@ -354,7 +536,8 @@ import { ANIME_SHELF } from '../data/anime';
     display: block;
   }
 
-  .buddy-btn.is-sleeping:hover .buddy-zzz {
+  .buddy-btn.is-sleeping:hover .buddy-zzz,
+  .buddy-btn.is-sleeping:focus-visible .buddy-zzz {
     display: none;
   }
 
@@ -369,44 +552,47 @@ import { ANIME_SHELF } from '../data/anime';
   .buddy-zzz .z3 { font-size: 13px; left: 15px; top: -9px; animation-delay: 2s; }
 
   /* Tail wag & paw trot animations */
-  .buddy-tail {
+  .p-tail-awake {
     transform-box: fill-box;
-    transform-origin: 90% 85%;
-    animation: tailWag 1.8s ease-in-out infinite;
+    transform-origin: 90% 80%;
+    animation: tailWag 1.3s ease-in-out infinite;
   }
 
-  .buddy-btn:hover .buddy-tail {
-    animation: tailWagFast 0.36s ease-in-out infinite;
+  .buddy-btn:hover .p-tail-awake,
+  .buddy-btn.is-hopping .p-tail-awake {
+    animation: tailWagFast 0.28s ease-in-out infinite;
   }
 
-  .buddy-btn.is-sleeping .buddy-tail {
-    animation: none;
+  .buddy-btn.is-walking .p-body-group {
+    animation: bodyBob 0.46s ease-in-out infinite;
   }
 
-  .buddy-btn.is-walking .buddy-body {
-    animation: bodyBob 0.44s ease-in-out infinite;
-  }
-
-  .buddy-btn.is-walking .paw-pair-a {
+  .buddy-btn.is-walking .p-paw-front {
     transform-box: fill-box;
     transform-origin: center top;
-    animation: pawStepA 0.44s ease-in-out infinite;
+    animation: pawStepA 0.46s ease-in-out infinite;
   }
 
-  .buddy-btn.is-walking .paw-pair-b {
+  .buddy-btn.is-walking .p-paw-back {
     transform-box: fill-box;
     transform-origin: center top;
-    animation: pawStepB 0.44s ease-in-out infinite;
+    animation: pawStepB 0.46s ease-in-out infinite;
   }
 
-  .buddy-btn.is-sleeping .buddy-body {
+  /* Settled low onto folded paws with calm slow breathing (keeps translateY(13px) even under reduced motion) */
+  .buddy-btn.is-sleeping .p-body-group {
     transform-box: fill-box;
     transform-origin: center bottom;
-    animation: sleepBreathe 3.4s ease-in-out infinite;
+    transform: translateY(13px);
+    animation: sleepLoafBreathe 3.4s ease-in-out infinite;
   }
 
   .buddy-btn.is-hopping .buddy-svg {
     animation: revHop 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1;
+  }
+
+  .buddy-btn.is-hopping .p-blade-teeth {
+    animation: revShake 0.12s linear infinite;
   }
 
   .buddy-btn:hover .buddy-svg {
@@ -415,37 +601,37 @@ import { ANIME_SHELF } from '../data/anime';
 
   @keyframes buddyBlink {
     0%, 91%, 96%, 100% { transform: scaleY(1); }
-    93.5% { transform: scaleY(0.12); }
+    93.5% { transform: scaleY(0.1); }
   }
 
   @keyframes tailWag {
     0%, 100% { transform: rotate(-6deg); }
-    50% { transform: rotate(10deg); }
+    50% { transform: rotate(11deg); }
   }
 
   @keyframes tailWagFast {
-    0%, 100% { transform: rotate(-14deg); }
-    50% { transform: rotate(18deg); }
+    0%, 100% { transform: rotate(-16deg); }
+    50% { transform: rotate(20deg); }
   }
 
   @keyframes bodyBob {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-2.2px); }
+    50% { transform: translateY(-2.4px); }
   }
 
   @keyframes pawStepA {
     0%, 100% { transform: translateY(0) rotate(0deg); }
-    50% { transform: translateY(-3px) rotate(-10deg); }
+    50% { transform: translateY(-3.5px) rotate(-11deg); }
   }
 
   @keyframes pawStepB {
-    0%, 100% { transform: translateY(-3px) rotate(10deg); }
+    0%, 100% { transform: translateY(-3.5px) rotate(11deg); }
     50% { transform: translateY(0) rotate(0deg); }
   }
 
-  @keyframes sleepBreathe {
-    0%, 100% { transform: translateY(3px) scaleY(0.95) scaleX(1.03); }
-    50% { transform: translateY(2px) scaleY(1) scaleX(1); }
+  @keyframes sleepLoafBreathe {
+    0%, 100% { transform: translateY(13px) scaleY(0.95) scaleX(1.03); }
+    50% { transform: translateY(12px) scaleY(1) scaleX(1); }
   }
 
   @keyframes zzzFloat {
@@ -460,6 +646,11 @@ import { ANIME_SHELF } from '../data/anime';
     30% { transform: translateY(-13px) rotate(-8deg) scale(1.1); }
     60% { transform: translateY(-4px) rotate(6deg) scale(1.04); }
     100% { transform: translateY(0) rotate(0deg); }
+  }
+
+  @keyframes revShake {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(0.7px, -0.5px); }
   }
 
   /* Konpeito & spark particle layer */
@@ -656,8 +847,8 @@ import { ANIME_SHELF } from '../data/anime';
 
   @media (max-width: 680px) {
     .buddy-svg {
-      width: 50px;
-      height: 40px;
+      width: 58px;
+      height: 46px;
     }
 
     .soot-panel {
@@ -813,7 +1004,7 @@ import { ANIME_SHELF } from '../data/anime';
     if (!btn) return;
 
     const BUDDY_PAD = 18;
-    const getMaxX = () => Math.max(BUDDY_PAD, window.innerWidth - (btn.offsetWidth || 66) - BUDDY_PAD);
+    const getMaxX = () => Math.max(BUDDY_PAD, window.innerWidth - (btn.offsetWidth || 80) - BUDDY_PAD);
 
     // Start gently near the right side on initial load (persists position across subpages)
     let x = Math.min(getMaxX(), Math.max(BUDDY_PAD, Number(sessionStorage.getItem('vg-buddy-x')) || getMaxX() * 0.78));
