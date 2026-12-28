@@ -1,0 +1,933 @@
+---
+import { ANIME_SHELF } from '../data/anime';
+---
+
+<!-- Roaming bottom-edge Pochita-inspired workshop companion -->
+<div class="buddy-stage" id="buddy-stage" aria-label="Workshop companion">
+  <button
+    type="button"
+    id="workshop-buddy-btn"
+    class="buddy-btn is-walking"
+    aria-label="Say hello to the little workshop buddy"
+    title="Say hello to the workshop buddy!"
+  >
+    <span class="buddy-bubble" id="buddy-bubble" aria-hidden="true">Woof! Click me</span>
+
+    <!-- Floating sleepy Zzz shown only while napping in Lamplight or parked mode -->
+    <span class="buddy-zzz" aria-hidden="true">
+      <span class="z z1">z</span>
+      <span class="z z2">z</span>
+      <span class="z z3">Z</span>
+    </span>
+
+    <span class="buddy-flip" id="buddy-flip">
+      <svg
+        class="buddy-svg"
+        width="62"
+        height="50"
+        viewBox="0 0 92 74"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <!-- Soft ground shadow -->
+        <ellipse class="buddy-shadow" cx="44" cy="67" rx="24" ry="4.2" fill="rgba(23, 20, 18, 0.22)" />
+
+        <!-- Pull-cord tail (wags happily) -->
+        <g class="buddy-tail">
+          <path
+            d="M 21 44 C 13 43, 10 38, 12 32"
+            stroke="#2A201C"
+            stroke-width="2.6"
+            stroke-linecap="round"
+          />
+          <polygon
+            points="12,24 6,34 18,34"
+            fill="#E8EDF0"
+            stroke="#2A201C"
+            stroke-width="2.1"
+            stroke-linejoin="round"
+          />
+        </g>
+
+        <!-- Back paws -->
+        <g class="paw-pair-b">
+          <rect x="28" y="54" width="9" height="11" rx="4.5" fill="#CF6234" stroke="#2A201C" stroke-width="2.1" />
+          <rect x="52" y="54" width="9" height="11" rx="4.5" fill="#CF6234" stroke="#2A201C" stroke-width="2.1" />
+        </g>
+
+        <!-- Top carry handle on back -->
+        <path
+          d="M 33 25 C 33 17, 54 17, 54 25"
+          stroke="#2A201C"
+          stroke-width="4.2"
+          stroke-linecap="round"
+          fill="none"
+        />
+        <path
+          d="M 35 24 C 35 19, 52 19, 52 24"
+          stroke="#4F443E"
+          stroke-width="1.4"
+          stroke-linecap="round"
+          fill="none"
+        />
+
+        <!-- Chubby warm tangerine-terracotta body -->
+        <g class="buddy-body">
+          <path
+            d="M 22 44 C 21 31, 31 23, 47 23 C 62 23, 69 31, 69 44 C 69 55, 60 60, 45 60 C 30 60, 22 55, 22 44 Z"
+            fill="#E47743"
+            stroke="#2A201C"
+            stroke-width="2.3"
+            stroke-linejoin="round"
+          />
+          <!-- Warm sunlit top highlight -->
+          <path
+            d="M 31 29 C 38 25.5, 51 25.5, 59 29.5"
+            stroke="#F6AD7B"
+            stroke-width="2.6"
+            stroke-linecap="round"
+            opacity="0.72"
+          />
+
+          <!-- Cute little rounded ears -->
+          <ellipse cx="38" cy="26" rx="4.5" ry="3.2" fill="#E47743" stroke="#2A201C" stroke-width="2" />
+          <ellipse cx="55" cy="26" rx="4.5" ry="3.2" fill="#E47743" stroke="#2A201C" stroke-width="2" />
+
+          <!-- Iconic chibi forehead chainsaw blade -->
+          <g class="buddy-blade">
+            <path
+              d="M 66 34 L 83 31 C 86.5 30.6, 88 33.2, 87.5 35.8 C 87 38.4, 84.8 39.8, 81.5 39.8 L 66 40 Z"
+              fill="#E4EAEC"
+              stroke="#2A201C"
+              stroke-width="2.1"
+              stroke-linejoin="round"
+            />
+            <!-- Little saw teeth notches -->
+            <path
+              d="M 70 32.5 L 72 30.5 L 74 32.2 M 76 31.8 L 78 29.9 L 80 31.5 M 71 40.2 L 73 42 L 75 40.1 M 77 40 L 79 41.8 L 81 39.9"
+              stroke="#2A201C"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <line x1="69" y1="36" x2="82" y2="35.3" stroke="#9EAAB0" stroke-width="1.6" stroke-linecap="round" />
+          </g>
+
+          <!-- Awake expressive eyes -->
+          <g class="buddy-eyes-awake">
+            <circle cx="53" cy="40" r="3.4" fill="#221916" />
+            <circle cx="63.5" cy="40.2" r="3.2" fill="#221916" />
+            <circle cx="54.1" cy="38.8" r="1.2" fill="#FFFDF8" />
+            <circle cx="64.5" cy="39" r="1.1" fill="#FFFDF8" />
+          </g>
+
+          <!-- Sleepy closed eyes (shown when napping) -->
+          <g class="buddy-eyes-sleep">
+            <path d="M 49.5 40.5 Q 53 43.2 56.5 40.5" stroke="#221916" stroke-width="2.1" stroke-linecap="round" fill="none" />
+            <path d="M 60.5 40.7 Q 63.5 43.2 66.5 40.7" stroke="#221916" stroke-width="2.1" stroke-linecap="round" fill="none" />
+          </g>
+
+          <!-- Rosy cheeks & happy :3 mouth -->
+          <ellipse cx="48.5" cy="44.8" rx="2.6" ry="1.5" fill="#F29E84" opacity="0.75" />
+          <ellipse cx="66" cy="45" rx="2.2" ry="1.4" fill="#F29E84" opacity="0.75" />
+          <path
+            d="M 55.5 45.2 Q 57.5 47.4 59.5 45.2 Q 61.5 47.4 63.3 45.2"
+            stroke="#2A201C"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+          />
+        </g>
+
+        <!-- Front paws -->
+        <g class="paw-pair-a">
+          <rect x="34" y="55" width="9" height="11" rx="4.5" fill="#E47743" stroke="#2A201C" stroke-width="2.1" />
+          <rect x="57" y="55" width="9" height="11" rx="4.5" fill="#E47743" stroke="#2A201C" stroke-width="2.1" />
+        </g>
+      </svg>
+    </span>
+  </button>
+</div>
+
+<!-- Sparks & konpeito candy particle container -->
+<div id="konpeito-layer" class="konpeito-layer" aria-hidden="true"></div>
+
+<!-- Secret Otaku Dispatch Modal (keeps your exact 3 favorites!) -->
+<div
+  id="soot-modal"
+  class="soot-modal-backdrop"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="soot-modal-title"
+  hidden
+>
+  <div class="soot-modal-card">
+    <div class="soot-modal-head">
+      <div>
+        <p class="eyebrow eyebrow--accent" style="margin-bottom: 6px;">
+          <span>Secret Workshop Note ·</span>
+          <span class="nowrap">オタク部屋</span>
+        </p>
+        <h2 id="soot-modal-title" class="soot-modal-title">You caught the workshop buddy!</h2>
+      </div>
+      <button type="button" id="soot-modal-close" class="soot-close-btn" aria-label="Close secret note">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <p class="soot-modal-lead">
+      Behind the engineering craft and offline-first code, I’m a proud anime otaku. Here are three moments and lines that never leave me:
+    </p>
+
+    <div class="soot-tabs" role="tablist" aria-label="Favorite anime moments">
+      {ANIME_SHELF.allTimeFavorites.map((item, idx) => (
+        <button
+          type="button"
+          role="tab"
+          class:list={['soot-tab', { active: idx === 0 }]}
+          data-soot-tab={item.id}
+          aria-selected={idx === 0 ? 'true' : 'false'}
+        >
+          {item.title}
+        </button>
+      ))}
+    </div>
+
+    <div class="soot-panels">
+      {ANIME_SHELF.allTimeFavorites.map((item, idx) => (
+        <div
+          class:list={['soot-panel', { active: idx === 0 }]}
+          data-soot-panel={item.id}
+          hidden={idx !== 0}
+        >
+          <div class="soot-art-wrap">
+            <img src={item.art} alt={item.artAlt} decoding="async" />
+          </div>
+          <div class="soot-quote-box">
+            <span class="soot-jp">{item.japaneseTitle} · {item.character}</span>
+            <blockquote>{item.quote}</blockquote>
+            {item.quoteSub && <p class="soot-quote-sub">{item.quoteSub}</p>}
+            <p class="soot-note">{item.note}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="soot-modal-foot">
+      <button type="button" id="buddy-nap-toggle" class="btn btn-ghost">
+        Let buddy nap
+      </button>
+      <div class="soot-modal-foot-right">
+        <button type="button" id="soot-more-candy" class="btn btn-secondary">
+          Toss more sparks
+        </button>
+        <a href="/about#anime-shelf" class="btn btn-primary">
+          Visit the full Anime Shelf
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Fixed bottom-edge patrol rail — non-blocking everywhere except the buddy itself */
+  .buddy-stage {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 8px;
+    height: 0;
+    z-index: 60;
+    pointer-events: none;
+  }
+
+  .buddy-btn {
+    position: fixed;
+    bottom: 6px;
+    left: 0;
+    transform: translate3d(24px, 0, 0);
+    background: transparent;
+    border: none;
+    padding: 4px;
+    cursor: pointer;
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: flex-end;
+    justify-content: center;
+    border-radius: 16px;
+    will-change: transform;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .buddy-flip {
+    display: inline-flex;
+    transform-origin: center bottom;
+    transition: transform 0.22s ease;
+  }
+
+  .buddy-btn.facing-left .buddy-flip {
+    transform: scaleX(-1);
+  }
+
+  .buddy-svg {
+    display: block;
+    filter: drop-shadow(0 5px 12px rgba(36, 30, 26, 0.18));
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+  }
+
+  :global([data-theme="dark"]) .buddy-svg {
+    filter: drop-shadow(0 4px 16px rgba(230, 162, 89, 0.28));
+  }
+
+  /* Speech bubble on hover */
+  .buddy-bubble {
+    position: absolute;
+    bottom: calc(100% + 4px);
+    left: 50%;
+    transform: translateX(-50%) translateY(6px) scale(0.92);
+    opacity: 0;
+    pointer-events: none;
+    white-space: nowrap;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--bg-elevated);
+    color: var(--ink);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-md);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .buddy-btn:hover .buddy-bubble,
+  .buddy-btn:focus-visible .buddy-bubble {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+
+  /* Eyes: awake blink vs sleepy closed */
+  .buddy-eyes-awake {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: buddyBlink 5s ease-in-out infinite;
+  }
+
+  .buddy-eyes-sleep {
+    display: none;
+  }
+
+  .buddy-btn.is-sleeping .buddy-eyes-awake {
+    display: none;
+  }
+
+  .buddy-btn.is-sleeping .buddy-eyes-sleep {
+    display: block;
+  }
+
+  /* Wake up when hovered even in dark mode! */
+  .buddy-btn.is-sleeping:hover .buddy-eyes-awake {
+    display: block;
+  }
+
+  .buddy-btn.is-sleeping:hover .buddy-eyes-sleep {
+    display: none;
+  }
+
+  /* Floating sleepy Zzz */
+  .buddy-zzz {
+    position: absolute;
+    top: -12px;
+    right: 2px;
+    pointer-events: none;
+    display: none;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .buddy-btn.is-sleeping .buddy-zzz {
+    display: block;
+  }
+
+  .buddy-btn.is-sleeping:hover .buddy-zzz {
+    display: none;
+  }
+
+  .buddy-zzz .z {
+    position: absolute;
+    opacity: 0;
+    animation: zzzFloat 3.2s ease-in-out infinite;
+  }
+
+  .buddy-zzz .z1 { font-size: 9px; left: 0; top: 4px; animation-delay: 0s; }
+  .buddy-zzz .z2 { font-size: 11px; left: 7px; top: -2px; animation-delay: 1s; }
+  .buddy-zzz .z3 { font-size: 13px; left: 15px; top: -9px; animation-delay: 2s; }
+
+  /* Tail wag & paw trot animations */
+  .buddy-tail {
+    transform-box: fill-box;
+    transform-origin: 90% 85%;
+    animation: tailWag 1.8s ease-in-out infinite;
+  }
+
+  .buddy-btn:hover .buddy-tail {
+    animation: tailWagFast 0.36s ease-in-out infinite;
+  }
+
+  .buddy-btn.is-sleeping .buddy-tail {
+    animation: none;
+  }
+
+  .buddy-btn.is-walking .buddy-body {
+    animation: bodyBob 0.44s ease-in-out infinite;
+  }
+
+  .buddy-btn.is-walking .paw-pair-a {
+    transform-box: fill-box;
+    transform-origin: center top;
+    animation: pawStepA 0.44s ease-in-out infinite;
+  }
+
+  .buddy-btn.is-walking .paw-pair-b {
+    transform-box: fill-box;
+    transform-origin: center top;
+    animation: pawStepB 0.44s ease-in-out infinite;
+  }
+
+  .buddy-btn.is-sleeping .buddy-body {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: sleepBreathe 3.4s ease-in-out infinite;
+  }
+
+  .buddy-btn.is-hopping .buddy-svg {
+    animation: revHop 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1;
+  }
+
+  .buddy-btn:hover .buddy-svg {
+    transform: translateY(-3px) scale(1.06);
+  }
+
+  @keyframes buddyBlink {
+    0%, 91%, 96%, 100% { transform: scaleY(1); }
+    93.5% { transform: scaleY(0.12); }
+  }
+
+  @keyframes tailWag {
+    0%, 100% { transform: rotate(-6deg); }
+    50% { transform: rotate(10deg); }
+  }
+
+  @keyframes tailWagFast {
+    0%, 100% { transform: rotate(-14deg); }
+    50% { transform: rotate(18deg); }
+  }
+
+  @keyframes bodyBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2.2px); }
+  }
+
+  @keyframes pawStepA {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-3px) rotate(-10deg); }
+  }
+
+  @keyframes pawStepB {
+    0%, 100% { transform: translateY(-3px) rotate(10deg); }
+    50% { transform: translateY(0) rotate(0deg); }
+  }
+
+  @keyframes sleepBreathe {
+    0%, 100% { transform: translateY(3px) scaleY(0.95) scaleX(1.03); }
+    50% { transform: translateY(2px) scaleY(1) scaleX(1); }
+  }
+
+  @keyframes zzzFloat {
+    0% { opacity: 0; transform: translate(0, 4px) scale(0.8); }
+    30% { opacity: 0.9; }
+    85% { opacity: 0.4; }
+    100% { opacity: 0; transform: translate(8px, -16px) scale(1.1); }
+  }
+
+  @keyframes revHop {
+    0% { transform: translateY(0) rotate(0deg); }
+    30% { transform: translateY(-13px) rotate(-8deg) scale(1.1); }
+    60% { transform: translateY(-4px) rotate(6deg) scale(1.04); }
+    100% { transform: translateY(0) rotate(0deg); }
+  }
+
+  /* Konpeito & spark particle layer */
+  .konpeito-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1200;
+    overflow: hidden;
+  }
+
+  :global(.konpeito-star) {
+    position: fixed;
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+
+  /* Secret Otaku Dispatch Modal */
+  .soot-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    background: rgba(23, 20, 18, 0.62);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .soot-modal-backdrop[hidden] {
+    display: none;
+  }
+
+  .soot-modal-card {
+    width: min(720px, 100%);
+    max-height: min(90vh, 760px);
+    overflow-y: auto;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: clamp(22px, 3.5vw, 32px);
+    box-shadow: var(--shadow-lg);
+    animation: fadeUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .soot-modal-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 10px;
+  }
+
+  .soot-modal-title {
+    font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+  }
+
+  .soot-close-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-tinted);
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .soot-close-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .soot-modal-lead {
+    margin: 0 0 18px;
+    color: var(--ink-soft);
+    font-size: 15px;
+  }
+
+  .soot-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .soot-tab {
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-tinted);
+    color: var(--ink-soft);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .soot-tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFDF8;
+  }
+
+  :global([data-theme="dark"]) .soot-tab.active {
+    color: #171412;
+  }
+
+  .soot-panel {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 20px;
+    align-items: center;
+    background: var(--bg-tinted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 16px;
+  }
+
+  .soot-panel[hidden] {
+    display: none;
+  }
+
+  .soot-art-wrap {
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border: 1px solid var(--border);
+  }
+
+  .soot-art-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .soot-quote-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .soot-jp {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--sage);
+    letter-spacing: 0.03em;
+  }
+
+  .soot-quote-box blockquote {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+
+  .soot-quote-sub {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent);
+  }
+
+  .soot-note {
+    margin: 4px 0 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+
+  .soot-modal-foot {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .soot-modal-foot-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  @media (max-width: 680px) {
+    .buddy-svg {
+      width: 50px;
+      height: 40px;
+    }
+
+    .soot-panel {
+      grid-template-columns: 1fr;
+    }
+
+    .soot-modal-foot,
+    .soot-modal-foot-right {
+      width: 100%;
+      justify-content: stretch;
+    }
+
+    .soot-modal-foot .btn {
+      flex: 1 1 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .buddy-zzz {
+      display: none !important;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const btn = document.getElementById('workshop-buddy-btn');
+    const bubble = document.getElementById('buddy-bubble');
+    const modal = document.getElementById('soot-modal');
+    const closeBtn = document.getElementById('soot-modal-close');
+    const moreCandyBtn = document.getElementById('soot-more-candy');
+    const napToggleBtn = document.getElementById('buddy-nap-toggle');
+    const layer = document.getElementById('konpeito-layer');
+
+    const COLORS = ['#E47743', '#E6A259', '#7EA88A', '#7FB3C8', '#E5A3B3'];
+
+    function burstSparks(originX, originY, count = 24) {
+      if (!layer) return;
+      for (let i = 0; i < count; i++) {
+        const star = document.createElement('div');
+        star.className = 'konpeito-star';
+        const color = COLORS[i % COLORS.length];
+        star.innerHTML = `<svg viewBox="0 0 24 24" width="14" height="14" fill="${color}"><path d="M12 2l2.4 5.2 5.6.8-4.1 3.9 1 5.6L12 14.8 7.1 17.5l1-5.6L4 8l5.6-.8L12 2z"/></svg>`;
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const distance = 65 + Math.random() * 145;
+        const dx = Math.cos(angle) * distance;
+        const dy = Math.sin(angle) * distance - 75;
+        const rot = (Math.random() - 0.5) * 320;
+        const duration = 700 + Math.random() * 450;
+
+        star.style.left = `${originX}px`;
+        star.style.top = `${originY}px`;
+        layer.appendChild(star);
+
+        star.animate(
+          [
+            { transform: 'translate(-50%, -50%) scale(0.4) rotate(0deg)', opacity: 1 },
+            { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.15) rotate(${rot}deg)`, opacity: 1, offset: 0.65 },
+            { transform: `translate(calc(-50% + ${dx * 1.15}px), calc(-50% + ${dy + 45}px)) scale(0.3) rotate(${rot * 1.4}deg)`, opacity: 0 },
+          ],
+          { duration, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+        ).onfinish = () => star.remove();
+      }
+    }
+
+    function openModal(x, y) {
+      burstSparks(x, y, 26);
+      if (!modal) return;
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      closeBtn?.focus();
+    }
+
+    function closeModal() {
+      if (!modal) return;
+      modal.hidden = true;
+      document.body.style.overflow = '';
+    }
+
+    btn?.addEventListener('click', () => {
+      const rect = btn.getBoundingClientRect();
+      btn.classList.add('is-hopping');
+      setTimeout(() => btn.classList.remove('is-hopping'), 580);
+      openModal(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    });
+
+    moreCandyBtn?.addEventListener('click', () => {
+      const rect = moreCandyBtn.getBoundingClientRect();
+      burstSparks(rect.left + rect.width / 2, rect.top + rect.height / 2, 26);
+    });
+
+    closeBtn?.addEventListener('click', closeModal);
+    modal?.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal && !modal.hidden) {
+        closeModal();
+      }
+    });
+
+    // Switch anime tabs inside modal
+    const tabs = document.querySelectorAll('[data-soot-tab]');
+    const panels = document.querySelectorAll('[data-soot-panel]');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-soot-tab');
+        tabs.forEach((t) => {
+          const active = t.getAttribute('data-soot-tab') === target;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        panels.forEach((p) => {
+          const active = p.getAttribute('data-soot-panel') === target;
+          p.classList.toggle('active', active);
+          p.hidden = !active;
+        });
+      });
+    });
+
+    // Quiet keyboard secret: typing "zoro", "otaku", or "pochita" opens the secret note
+    let buffer = '';
+    document.addEventListener('keydown', (e) => {
+      const tag = document.activeElement?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key.length === 1) {
+        buffer = (buffer + e.key.toLowerCase()).slice(-8);
+        if (buffer.endsWith('zoro') || buffer.endsWith('otaku') || buffer.endsWith('pochita')) {
+          buffer = '';
+          openModal(window.innerWidth / 2, window.innerHeight / 2);
+        }
+      }
+    });
+
+    // === Bottom-Edge Workshop Patrol State Machine ===
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let userForcedNap = localStorage.getItem('vg-buddy-nap') === 'true';
+
+    function syncNapButton() {
+      if (!napToggleBtn) return;
+      napToggleBtn.textContent = userForcedNap ? 'Wake buddy up' : 'Let buddy nap';
+    }
+    syncNapButton();
+
+    napToggleBtn?.addEventListener('click', () => {
+      userForcedNap = !userForcedNap;
+      localStorage.setItem('vg-buddy-nap', String(userForcedNap));
+      syncNapButton();
+      applyMood();
+    });
+
+    if (!btn) return;
+
+    const BUDDY_PAD = 18;
+    const getMaxX = () => Math.max(BUDDY_PAD, window.innerWidth - (btn.offsetWidth || 66) - BUDDY_PAD);
+
+    // Start gently near the right side on initial load (persists position across subpages)
+    let x = Math.min(getMaxX(), Math.max(BUDDY_PAD, Number(sessionStorage.getItem('vg-buddy-x')) || getMaxX() * 0.78));
+    let dir = Math.random() > 0.5 ? 1 : -1;
+    let isHovering = false;
+    let isPaused = false;
+    let pauseTimer = 0;
+    let walkTimer = 4 + Math.random() * 4;
+    let scrollBoost = 0;
+    let lastTs = performance.now();
+
+    function isDarkMode() {
+      return document.documentElement.getAttribute('data-theme') === 'dark';
+    }
+
+    function shouldSleep() {
+      return prefersReduced || userForcedNap || isDarkMode();
+    }
+
+    function applyMood() {
+      const sleeping = shouldSleep();
+      btn.classList.toggle('is-sleeping', sleeping);
+      btn.classList.toggle('is-walking', !sleeping && !isHovering && !isPaused);
+      if (bubble) {
+        bubble.textContent = sleeping ? 'Zzz… poke to wake' : 'Woof! Click me';
+      }
+      if (prefersReduced) {
+        x = getMaxX();
+        btn.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
+      }
+    }
+
+    // Watch theme changes (Sunlit ↔ Lamplight) so buddy naps in Lamplight and wakes in Sunlit!
+    const themeObserver = new MutationObserver(applyMood);
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+    btn.addEventListener('mouseenter', () => {
+      isHovering = true;
+      btn.classList.remove('is-walking');
+    });
+    btn.addEventListener('mouseleave', () => {
+      isHovering = false;
+      applyMood();
+    });
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!shouldSleep()) {
+          scrollBoost = 1.65;
+          isPaused = false;
+        }
+      },
+      { passive: true }
+    );
+
+    window.addEventListener('resize', () => {
+      x = Math.min(getMaxX(), Math.max(BUDDY_PAD, x));
+      btn.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
+    });
+
+    applyMood();
+    btn.classList.toggle('facing-left', dir < 0);
+    btn.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
+
+    if (!prefersReduced) {
+      function tick(now) {
+        const dt = Math.min(0.05, (now - lastTs) / 1000);
+        lastTs = now;
+
+        const modalOpen = modal && !modal.hidden;
+        if (!shouldSleep() && !isHovering && !modalOpen) {
+          if (scrollBoost > 0) {
+            scrollBoost = Math.max(0, scrollBoost - dt * 2.2);
+          }
+
+          if (isPaused) {
+            pauseTimer -= dt;
+            if (pauseTimer <= 0) {
+              isPaused = false;
+              walkTimer = 4.5 + Math.random() * 5.5;
+              if (Math.random() < 0.35) dir *= -1;
+            }
+          } else {
+            walkTimer -= dt;
+            const speed = (28 + scrollBoost * 24) * dt;
+            x += dir * speed;
+
+            const maxX = getMaxX();
+            if (x <= BUDDY_PAD) {
+              x = BUDDY_PAD;
+              dir = 1;
+            } else if (x >= maxX) {
+              x = maxX;
+              dir = -1;
+            }
+
+            if (walkTimer <= 0 && scrollBoost <= 0.1) {
+              isPaused = true;
+              pauseTimer = 2.2 + Math.random() * 3.0;
+            }
+          }
+
+          btn.classList.toggle('is-walking', !isPaused);
+          btn.classList.toggle('facing-left', dir < 0);
+          btn.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
+          sessionStorage.setItem('vg-buddy-x', String(Math.round(x)));
+        } else {
+          btn.classList.remove('is-walking');
+        }
+
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+  })();
+</script>
