@@ -77,15 +77,15 @@ const otherApps = APPS.filter((item) => item.slug !== app.slug);
     <!-- VISUAL SHOWCASE -->
     <section class="section section--bordered">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header" data-reveal>
           <p class="eyebrow">Inside the App</p>
           <h2>Designed to feel calm in real daily use.</h2>
         </div>
 
         {app.screenshots && app.screenshots.length > 0 && (
           <div class="screenshots-grid">
-            {app.screenshots.map((shot) => (
-              <figure class="phone-showcase">
+            {app.screenshots.map((shot, idx) => (
+              <figure class="phone-showcase" data-reveal data-delay={idx > 0 ? '1' : undefined}>
                 <div class="phone-bezel">
                   <img src={shot.src} alt={shot.alt} decoding="async" />
                 </div>
@@ -96,7 +96,7 @@ const otherApps = APPS.filter((item) => item.slug !== app.slug);
         )}
 
         {app.useInteractiveMockup && (
-          <div class="mockup-stage">
+          <div class="mockup-stage" data-reveal>
             <SecuroPassMockup />
             <div class="mockup-notes">
               <h3>Built for real mobile sign-ins</h3>
@@ -119,14 +119,14 @@ const otherApps = APPS.filter((item) => item.slug !== app.slug);
     <!-- KEY FEATURES -->
     <section class="section section--bordered">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header" data-reveal>
           <p class="eyebrow">Highlights</p>
           <h2>What makes {app.name} thoughtful.</h2>
         </div>
 
         <div class="features-grid">
           {app.features.map((feat, i) => (
-            <div class="feature-card card">
+            <div class="feature-card card" data-reveal data-delay={i % 2 === 1 ? '1' : undefined}>
               <span class="feature-num">0{i + 1}</span>
               <h3>{feat.title}</h3>
               <p>{feat.summary}</p>
@@ -140,23 +140,25 @@ const otherApps = APPS.filter((item) => item.slug !== app.slug);
     <section class="section section--bordered">
       <div class="container">
         <div class="arch-wrap">
-          <div class="section-header">
+          <div class="section-header" data-reveal>
             <p class="eyebrow">Engineering &amp; Architecture</p>
             <h2>Under the hood.</h2>
             <p class="lead">{app.architecture.overview}</p>
           </div>
 
-          <div class="stack-row" aria-label="Technology stack">
+          <div class="stack-row" aria-label="Technology stack" data-reveal>
             {app.architecture.stack.map((tech) => (
               <span class="tag">{tech}</span>
             ))}
           </div>
 
-          <ArchitectureDiagram slug={app.slug} />
+          <div data-reveal>
+            <ArchitectureDiagram slug={app.slug} />
+          </div>
 
           <div class="pillars-grid">
-            {app.architecture.pillars.map((pillar) => (
-              <div class="pillar-card card">
+            {app.architecture.pillars.map((pillar, idx) => (
+              <div class="pillar-card card" data-reveal data-delay={idx > 0 ? String(idx) : undefined}>
                 <h3>{pillar.label}</h3>
                 <p>{pillar.detail}</p>
               </div>
@@ -169,14 +171,14 @@ const otherApps = APPS.filter((item) => item.slug !== app.slug);
     <!-- OTHER APPS IN VG.LIFE.APPS -->
     <section class="section section--bordered">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header" data-reveal>
           <p class="eyebrow">More from {SITE.brand}</p>
           <h2>Explore the other workshop apps.</h2>
         </div>
 
         <div class="other-grid">
-          {otherApps.map((other) => (
-            <a href={`/apps/${other.slug}`} class="other-card card card-interactive">
+          {otherApps.map((other, idx) => (
+            <a href={`/apps/${other.slug}`} class="other-card card card-interactive" data-reveal data-delay={idx > 0 ? '1' : undefined}>
               <img src={other.logo} alt={`${other.name} icon`} width="48" height="48" class="other-logo" decoding="async" />
               <div class="other-copy">
                 <span class="other-status">{other.status}</span>

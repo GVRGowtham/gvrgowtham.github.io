@@ -58,6 +58,19 @@ import { NOW_DESK } from '../data/now';
             width="1400"
             height="1050"
           />
+          <!-- Living Ghibli atmosphere: sunlit dust motes (light) ↔ softly glowing fireflies (dark) -->
+          <div class="workshop-ambient" aria-hidden="true">
+            <span class="mote" style="--x: 24%; --y: 62%; --size: 4px; --dur: 9.5s; --del: -1.2s; --dx: 16px; --dy: -26px;"></span>
+            <span class="mote" style="--x: 34%; --y: 54%; --size: 3px; --dur: 11.2s; --del: -4.1s; --dx: 22px; --dy: -20px;"></span>
+            <span class="mote" style="--x: 42%; --y: 44%; --size: 4.5px; --dur: 8.8s; --del: -2.6s; --dx: 12px; --dy: -30px;"></span>
+            <span class="mote" style="--x: 30%; --y: 36%; --size: 3.5px; --dur: 10.4s; --del: -6.3s; --dx: 18px; --dy: -22px;"></span>
+            <span class="mote" style="--x: 48%; --y: 58%; --size: 3px; --dur: 12s; --del: -0.8s; --dx: -10px; --dy: -24px;"></span>
+            <span class="mote" style="--x: 21%; --y: 48%; --size: 3.5px; --dur: 9.8s; --del: -5.4s; --dx: 14px; --dy: -18px;"></span>
+            <span class="mote" style="--x: 56%; --y: 40%; --size: 3px; --dur: 10.8s; --del: -3.2s; --dx: 10px; --dy: -28px;"></span>
+            <span class="mote" style="--x: 68%; --y: 52%; --size: 4px; --dur: 9.2s; --del: -7.1s; --dx: -12px; --dy: -22px;"></span>
+            <span class="mote" style="--x: 38%; --y: 66%; --size: 3.5px; --dur: 11.5s; --del: -2.1s; --dx: 14px; --dy: -16px;"></span>
+            <span class="mote" style="--x: 78%; --y: 64%; --size: 3px; --dur: 8.6s; --del: -4.8s; --dx: -8px; --dy: -20px;"></span>
+          </div>
         </div>
         <figcaption class="workshop-caption">
           <span class="caption-day">Sunlit studio · flip the theme toggle to light the evening lamp</span>
@@ -70,7 +83,7 @@ import { NOW_DESK } from '../data/now';
   <!-- PERSONAL BENTO: WHO I AM & HOW I THINK -->
   <section class="section section--bordered" id="about-me">
     <div class="container">
-      <div class="bento-head">
+      <div class="bento-head" data-reveal>
         <div class="section-header" style="margin-bottom: 0;">
           <p class="eyebrow">Who I Am</p>
           <h2>Forever a student, calm under pressure, curious by nature.</h2>
@@ -80,7 +93,7 @@ import { NOW_DESK } from '../data/now';
 
       <div class="personal-bento">
         <!-- TILE 1 (Wide): Journey & Leadership Craft -->
-        <article class="bento-tile bento-tile--wide card">
+        <article class="bento-tile bento-tile--wide card" data-reveal>
           <p class="eyebrow eyebrow--accent">The Path · TL to EM</p>
           <h3>Scaling impact through a multiplier effect.</h3>
           <p class="bento-copy">
@@ -100,7 +113,7 @@ import { NOW_DESK } from '../data/now';
         </article>
 
         <!-- TILE 2 (Narrow, Tinted): Now / On My Desk -->
-        <aside class="bento-tile bento-tile--narrow bento-tile--tinted card">
+        <aside class="bento-tile bento-tile--narrow bento-tile--tinted card" data-reveal data-delay="1">
           <div class="now-top">
             <p class="eyebrow" style="margin-bottom: 0;">{NOW_DESK.eyebrow}</p>
             <span class="now-date">{NOW_DESK.lastUpdated}</span>
@@ -123,7 +136,7 @@ import { NOW_DESK } from '../data/now';
         </aside>
 
         <!-- TILE 3 (Narrow): Life Beyond Code -->
-        <article class="bento-tile bento-tile--narrow card">
+        <article class="bento-tile bento-tile--narrow card" data-reveal>
           <p class="eyebrow">Off the Clock · Bangalore</p>
           <h3>Behind the wheel &amp; beyond the screen.</h3>
           <p class="bento-copy">{SITE.offTheClock}</p>
@@ -136,7 +149,7 @@ import { NOW_DESK } from '../data/now';
         </article>
 
         <!-- TILE 4 (Wide): Quiet Otaku Peek (text & quote-led) -->
-        <article class="bento-tile bento-tile--wide card">
+        <article class="bento-tile bento-tile--wide card" data-reveal data-delay="1">
           <p class="eyebrow eyebrow--accent">
             <span>The Otaku Side ·</span>
             <span class="nowrap">アニメ</span>
@@ -169,7 +182,7 @@ import { NOW_DESK } from '../data/now';
   <!-- FROM THE WORKBENCH: STORY-LED VG.LIFE.APPS -->
   <section class="section section--bordered" id="workbench">
     <div class="container">
-      <div class="studio-head">
+      <div class="studio-head" data-reveal>
         <div class="section-header" style="margin-bottom: 0;">
           <p class="eyebrow eyebrow--accent">From the Workbench · {SITE.brand}</p>
           <h2>When I spot a real problem, I build a solution.</h2>
@@ -182,10 +195,12 @@ import { NOW_DESK } from '../data/now';
       </div>
 
       <div class="workbench-grid">
-        {APPS.map((app) => (
+        {APPS.map((app, index) => (
           <article
             class="wb-card card card-interactive"
             style={`--app-accent: ${app.accent}; --app-accent-dark: ${app.accentDark};`}
+            data-reveal
+            data-delay={index > 0 ? String(index) : undefined}
           >
             <div class="wb-meta">
               <span class="wb-spark">{app.spark}</span>
@@ -314,6 +329,83 @@ import { NOW_DESK } from '../data/now';
 
   :global([data-theme="dark"]) .workshop-img--night {
     opacity: 1;
+  }
+
+  /* Living Ghibli Atmosphere: sunlit dust motes ↔ lamplight fireflies */
+  .workshop-ambient {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .mote {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--size);
+    height: var(--size);
+    border-radius: 999px;
+    background: rgba(255, 248, 224, 0.9);
+    box-shadow: 0 0 8px 2px rgba(255, 232, 168, 0.55);
+    opacity: 0;
+    animation: moteFloat var(--dur) ease-in-out var(--del) infinite;
+    transition: background-color 0.65s ease, box-shadow 0.65s ease;
+  }
+
+  :global([data-theme="dark"]) .mote {
+    background: #F9D27A;
+    box-shadow: 0 0 11px 3px rgba(246, 198, 98, 0.72);
+    animation: fireflyDrift var(--dur) ease-in-out var(--del) infinite;
+  }
+
+  @keyframes moteFloat {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 6px, 0) scale(0.75);
+    }
+    25% {
+      opacity: 0.72;
+    }
+    70% {
+      opacity: 0.48;
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(var(--dx), var(--dy), 0) scale(1.05);
+    }
+  }
+
+  @keyframes fireflyDrift {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 4px, 0) scale(0.7);
+    }
+    18% {
+      opacity: 0.92;
+      transform: translate3d(calc(var(--dx) * 0.25), calc(var(--dy) * 0.2), 0) scale(1.1);
+    }
+    38% {
+      opacity: 0.18;
+      transform: translate3d(calc(var(--dx) * 0.5), calc(var(--dy) * 0.45), 0) scale(0.8);
+    }
+    62% {
+      opacity: 0.95;
+      transform: translate3d(calc(var(--dx) * 0.78), calc(var(--dy) * 0.72), 0) scale(1.15);
+    }
+    84% {
+      opacity: 0.25;
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(var(--dx), var(--dy), 0) scale(0.75);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .workshop-ambient {
+      display: none;
+    }
   }
 
   .workshop-caption {

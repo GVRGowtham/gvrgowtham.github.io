@@ -53,14 +53,14 @@ import { NOW_DESK } from '../data/now';
   <!-- CAREER CHAPTERS & LEADERSHIP PHILOSOPHY -->
   <section class="section section--bordered">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header" data-reveal>
         <p class="eyebrow">The Journey</p>
         <h2>From full-stack engineer &amp; Tech Lead to Engineering Manager.</h2>
       </div>
 
       <div class="chapters-grid">
-        {SITE.chapters.map((ch) => (
-          <article class="chapter-card card">
+        {SITE.chapters.map((ch, idx) => (
+          <article class="chapter-card card" data-reveal data-delay={idx % 2 === 1 ? '1' : undefined}>
             <div class="chapter-head">
               <span class="chapter-num">{ch.num}</span>
               <span class="chapter-label">{ch.label}</span>
@@ -76,7 +76,7 @@ import { NOW_DESK } from '../data/now';
   <!-- LIFE BEYOND CODE -->
   <section class="section section--bordered">
     <div class="container life-grid">
-      <div>
+      <div data-reveal>
         <p class="eyebrow eyebrow--accent">Life Beyond the Screen</p>
         <h2>Open roads, animal shelters, music &amp; books.</h2>
         <div class="life-motto card">
@@ -85,7 +85,7 @@ import { NOW_DESK } from '../data/now';
         </div>
       </div>
 
-      <div class="life-prose">
+      <div class="life-prose" data-reveal data-delay="1">
         <p>
           When I step away from laptops and architecture docs, I love being out on the road. I don’t have a single
           preferred kind of destination — what I love most is <strong>driving itself</strong>, having taken the wheel
@@ -110,12 +110,12 @@ import { NOW_DESK } from '../data/now';
   <!-- THE VG.LIFE.APPS STORY -->
   <section class="section section--bordered">
     <div class="container story-grid">
-      <div>
+      <div data-reveal>
         <p class="eyebrow">The Indie Workshop</p>
         <h2>Why I build under {SITE.brand}.</h2>
       </div>
 
-      <div class="story-prose">
+      <div class="story-prose" data-reveal data-delay="1">
         <p>
           <strong>vg</strong> stands for my initials, and <strong>{SITE.brand}</strong> is my personal indie workshop.
           None of the apps here started as a pitch deck — each one started when I noticed a real problem worth solving.
@@ -140,7 +140,7 @@ import { NOW_DESK } from '../data/now';
   <!-- ANIME SHELF -->
   <section class="section section--bordered" id="anime-shelf">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header" data-reveal>
         <p class="eyebrow eyebrow--accent">
           <span>Otaku Corner ·</span>
           <span class="nowrap">アニメ棚</span>
@@ -150,8 +150,8 @@ import { NOW_DESK } from '../data/now';
       </div>
 
       <div class="anime-grid">
-        {ANIME_SHELF.allTimeFavorites.map((item) => (
-          <article class="anime-card card">
+        {ANIME_SHELF.allTimeFavorites.map((item, idx) => (
+          <article class="anime-card card" data-reveal data-delay={idx > 0 ? String(idx) : undefined}>
             <div class="anime-art">
               <img src={item.art} alt={item.artAlt} />
               <span class="anime-jp-tag">{item.japaneseTitle}</span>
@@ -173,10 +173,10 @@ import { NOW_DESK } from '../data/now';
 
       <!-- CURRENTLY WATCHING -->
       <div class="watching-wrap">
-        <p class="eyebrow" style="margin-bottom: 16px;">Currently Watching</p>
+        <p class="eyebrow" style="margin-bottom: 16px;" data-reveal>Currently Watching</p>
         <div class="watching-grid">
-          {ANIME_SHELF.currentlyWatching.map((show) => (
-            <div class="watching-card card">
+          {ANIME_SHELF.currentlyWatching.map((show, idx) => (
+            <div class="watching-card card" data-reveal data-delay={idx > 0 ? '1' : undefined}>
               <div class="watching-head">
                 <h3>{show.title}</h3>
                 <span class="tag tag--sage">{show.tag}</span>

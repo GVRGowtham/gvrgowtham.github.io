@@ -20,13 +20,15 @@ import { ANIME_SHELF } from '../data/anime';
         stroke-width="1.2"
         stroke-linejoin="round"
       />
-      <!-- Expressive curious eyes -->
-      <circle cx="25.5" cy="31.5" r="5.4" fill="#FFFDF8" />
-      <circle cx="38.5" cy="31.5" r="5.4" fill="#FFFDF8" />
-      <circle class="soot-pupil" cx="26.5" cy="31.5" r="2.2" fill="#171412" />
-      <circle class="soot-pupil" cx="37.5" cy="31.5" r="2.2" fill="#171412" />
+      <!-- Expressive curious eyes with natural blink -->
+      <g class="soot-eyes">
+        <circle cx="25.5" cy="31.5" r="5.4" fill="#FFFDF8" />
+        <circle cx="38.5" cy="31.5" r="5.4" fill="#FFFDF8" />
+        <circle class="soot-pupil" cx="26.5" cy="31.5" r="2.2" fill="#171412" />
+        <circle class="soot-pupil" cx="37.5" cy="31.5" r="2.2" fill="#171412" />
+      </g>
       <!-- Tiny held konpeito star candy -->
-      <path d="M51 48 L53 45 L55 48 L58 49 L55 51 L54 54 L51 52 L48 54 L49 51 L46 49 Z" fill="#E6A259" />
+      <path class="soot-candy" d="M51 48 L53 45 L55 48 L58 49 L55 51 L54 54 L51 52 L48 54 L49 51 L46 49 Z" fill="#E6A259" />
     </svg>
   </button>
 </div>
@@ -134,6 +136,47 @@ import { ANIME_SHELF } from '../data/anime';
 
   .soot-svg {
     filter: drop-shadow(0 4px 10px rgba(36, 30, 26, 0.16));
+    animation: sootFloat 4.4s ease-in-out infinite;
+  }
+
+  .soot-btn.is-peeking .soot-svg {
+    animation: sootPeek 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1, sootFloat 4.4s ease-in-out 0.9s infinite;
+  }
+
+  .soot-eyes {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sootBlink 5.4s ease-in-out infinite;
+  }
+
+  .soot-pupil {
+    transition: transform 0.18s ease-out;
+  }
+
+  @keyframes sootFloat {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-2.5px);
+    }
+  }
+
+  @keyframes sootBlink {
+    0%, 91%, 96%, 100% {
+      transform: scaleY(1);
+    }
+    93.5% {
+      transform: scaleY(0.1);
+    }
+  }
+
+  @keyframes sootPeek {
+    0% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-7px) rotate(-10deg) scale(1.08); }
+    55% { transform: translateY(-2px) rotate(8deg) scale(1.04); }
+    80% { transform: translateY(-4px) rotate(-4deg); }
+    100% { transform: translateY(0) rotate(0deg); }
   }
 
   :global([data-theme="dark"]) .soot-svg {
@@ -444,5 +487,56 @@ import { ANIME_SHELF } from '../data/anime';
         }
       }
     });
+
+    // Living soot sprite: subtle cursor-tracking pupils & shy footer peek wiggle
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReduced && btn) {
+      const pupils = btn.querySelectorAll('.soot-pupil');
+
+      if (pupils.length > 0) {
+        let rafPending = false;
+        window.addEventListener(
+          'mousemove',
+          (e) => {
+            if (rafPending) return;
+            rafPending = true;
+            requestAnimationFrame(() => {
+              const rect = btn.getBoundingClientRect();
+              if (rect.top < window.innerHeight + 120 && rect.bottom > -120) {
+                const cx = rect.left + rect.width / 2;
+                const cy = rect.top + rect.height / 2;
+                const angle = Math.atan2(e.clientY - cy, e.clientX - cx);
+                const dist = Math.min(1.85, Math.hypot(e.clientX - cx, e.clientY - cy) / 90);
+                const tx = (Math.cos(angle) * dist).toFixed(2);
+                const ty = (Math.sin(angle) * dist).toFixed(2);
+                pupils.forEach((p) => {
+                  p.style.transform = `translate(${tx}px, ${ty}px)`;
+                });
+              }
+              rafPending = false;
+            });
+          },
+          { passive: true }
+        );
+      }
+
+      if ('IntersectionObserver' in window) {
+        let peeked = false;
+        const peekObs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting && !peeked) {
+                peeked = true;
+                btn.classList.add('is-peeking');
+                setTimeout(() => btn.classList.remove('is-peeking'), 1000);
+                peekObs.disconnect();
+              }
+            });
+          },
+          { threshold: 0.6 }
+        );
+        peekObs.observe(btn);
+      }
+    }
   })();
 </script>
