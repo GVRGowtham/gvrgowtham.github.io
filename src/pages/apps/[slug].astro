@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SecuroPassMockup from '../../components/SecuroPassMockup.astro';
+import ArchitectureDiagram from '../../components/ArchitectureDiagram.astro';
 import { APPS, type AppItem } from '../../data/apps';
 import { SITE } from '../../data/site';
 
@@ -150,6 +151,8 @@ const otherApps = APPS.filter((item) => item.slug !== app.slug);
               <span class="tag">{tech}</span>
             ))}
           </div>
+
+          <ArchitectureDiagram slug={app.slug} />
 
           <div class="pillars-grid">
             {app.architecture.pillars.map((pillar) => (

@@ -93,23 +93,31 @@ export const APPS: AppItem[] = [
     ],
     architecture: {
       overview:
-        'Designed around calm offline reliability and strict personal privacy: local sensors and reminders work without a signal, sharing is invite-only by default, and users retain permanent one-tap deletion over all logs and circles.',
-      stack: ['Android', 'Hardware Step Sensor', 'Offline Local Reminders', 'Google Sign-In Sync', 'Invite-Only Circle'],
+        'A hybrid React 19 + Vite 8 application packaged for Android with Capacitor 8, bridged to five custom native Java plugins for OS-level sensors and exact background alarms, backed by Firebase Auth and rule-enforced Cloud Firestore.',
+      stack: [
+        'React 19',
+        'Vite 8',
+        'Capacitor 8',
+        'Custom Android Java Plugins',
+        'Firebase Auth',
+        'Cloud Firestore + Security Rules',
+        'Firebase Crashlytics',
+      ],
       pillars: [
         {
-          label: 'Invite-Only by Default',
+          label: 'Capacitor + Custom Java Bridges',
           detail:
-            'Profiles are never searchable or discoverable. Loved ones join strictly through a private circle code, and access or Today’s Wins sharing can be paused anytime.',
+            'Instead of relying on web APIs, five custom Java plugins handle OS internals: StepCounterPlugin reads hardware TYPE_STEP_COUNTER while locked, while NativeGoogleAuthPlugin and CrashlyticsPlugin integrate native Android SDKs.',
         },
         {
-          label: 'Dual Perspectives, One Rhythm',
+          label: 'Background Alarm & Sync Pipeline',
           detail:
-            'Adapts seamlessly from Mom’s daytime logging to a serene Bedtime Wind-Down after 7:00 PM, alongside a tailored Partner view focused on encouragement.',
+            'TabletReminderPlugin pairs TabletAlarmHelper, TabletReminderReceiver, and TabletCloudSync so 1-tap Mark Taken / Snooze notification actions fire reliably offline and reconcile with Firestore without launching the WebView.',
         },
         {
-          label: 'Zero-Friction Ownership',
+          label: 'Rule-Enforced Data Boundary',
           detail:
-            'Wellness logs are never sold or shared with ad networks, backed by plain-language privacy controls and permanent in-app account and circle deletion.',
+            'Firestore rules isolate /users/{uid}/days/{YYYY-MM-DD} strictly to the owner, disable collection listing on /circles/{shareCode}, and use affectedKeys().hasOnly() diffs so family members can only append cheers and membership.',
         },
       ],
     },
@@ -200,23 +208,32 @@ export const APPS: AppItem[] = [
     ],
     architecture: {
       overview:
-        'Built offline-first in TypeScript and React Native / Expo with a local SQLite core, on-device ML Kit OCR, bundled geospatial and aviation tables, Android AICore local inference, and optional private backup to your own Google Drive.',
-      stack: ['TypeScript', 'React Native / Expo', 'Local SQLite', 'Android AICore (Gemini Nano)', 'Google ML Kit OCR', 'Google Drive Backup'],
+        'An offline-first TypeScript and React Native (Expo) architecture centered on local SQLite, bundled geospatial/aviation catalogs, three custom native Kotlin Expo modules (AICore Gemini Nano, PDF rendering, and Android AppWidget), and zero-server personal Google Drive backup.',
+      stack: [
+        'TypeScript',
+        'React Native (Expo)',
+        '3 Native Kotlin Expo Modules',
+        'expo-sqlite',
+        'Android AICore (Gemini Nano 4)',
+        'Google ML Kit OCR',
+        'Google Drive App Backup',
+        'Jest (13 Test Suites)',
+      ],
       pillars: [
         {
-          label: 'Zero Third-Party Servers ($0/month)',
+          label: '3 Custom Native Kotlin Modules',
           detail:
-            'Every trip, receipt, visa document, and memory lives locally on your device in SQLite, syncing only to your personal Google Drive app folder when you choose.',
+            'Bridges native Android capabilities directly into Expo: LocalGenAiModule.kt wraps Android AICore (Gemini Nano 4), LocalPdfRendererModule.kt renders visa/ticket PDFs locally, and TravelWidgetProvider.kt powers the 4×2 Today Mode AppWidget.',
         },
         {
-          label: 'Airplane-Mode Native',
+          label: 'On-Device AI & Vision Pipeline',
           detail:
-            'Vector Scratch-Map tiles, IATA boarding pass parsing, Haversine flight math, Pocket FX rates, and local AI queries work reliably at 35,000 feet.',
+            'Ask My Ledger 2.0 routes natural-language queries across 11 local ledger tools (ledgerAgentTools.ts) with an instant deterministic fallback, while native ML Kit OCR, share-sheet PDF intents, and an offline IATA BCBP parser run fully on-device.',
         },
         {
-          label: 'Sunlit & Midnight Craft',
+          label: 'SQLite Core + Bundled Geo Data',
           detail:
-            'Thoughtful destination-aware postcard banners, a 4×2 Android Today Mode widget, and crisp separation between private finances and shareable keepsake stories.',
+            'Trips, expenses, receipts, and vault docs live in expo-sqlite alongside bundled 174-country SVG geometry, 5,333-airport catalogs, Haversine math, offline Pocket FX, and background Google Drive sync — verified by 13 Jest test suites.',
         },
       ],
     },
@@ -307,23 +324,32 @@ export const APPS: AppItem[] = [
     ],
     architecture: {
       overview:
-        'Pure Kotlin Android security architecture with zero vendor backend: every credential payload is encrypted individually with AES-256-GCM bound to its entry ID via AAD, and vault backups are padded to 4 KiB blocks before touching Google Drive.',
-      stack: ['Kotlin', 'Room + AES-256-GCM', 'Android Keystore', 'BiometricPrompt', 'Android Block Store', 'Google Drive appDataFolder'],
+        'A 100% native Android security architecture written in Kotlin and Jetpack Compose with manual dependency injection (AppContainer), a JNI/NDK C memory wiper, Room encrypted persistence, an Android AutofillService, and WorkManager-backed zero-knowledge Drive sync.',
+      stack: [
+        'Kotlin',
+        'Jetpack Compose',
+        'C / JNI (NDK + CMake)',
+        'Room (SQLite)',
+        'Android Keystore + BiometricPrompt',
+        'AutofillService',
+        'WorkManager',
+        'Block Store + Drive appDataFolder',
+      ],
       pillars: [
         {
-          label: 'Hardware-Sealed Cryptography',
+          label: 'Keystore + JNI Native Memory Safety',
           detail:
-            'The random 256-bit DEK stays sealed inside Android Keystore with AUTH_BIOMETRIC_STRONG (0-second validity) via BiometricPrompt.CryptoObject.',
+            'KeystoreBiometricKeyManager seals a 256-bit DEK with AUTH_BIOMETRIC_STRONG (0s validity). VaultCrypto encrypts every entry with AES-256-GCM + AAD, while NativeMemoryWiper calls securopass_native.c via JNI to explicitly zero key bytes on lock or screen-off.',
         },
         {
-          label: 'Opaque 4 KiB-Padded Drive Sync',
+          label: 'Native Autofill & Clean App Graph',
           detail:
-            'Every save serializes the vault with conflict-free Last-Write-Wins tombstones, pads to 4 KiB blocks so even entry count stays hidden, and syncs to your private drive.appdata scope.',
+            'SecuroAutofillService pairs AutofillStructureParser, CredentialMatcher, and AutofillAuthActivity for inline Android 11+ keyboard chips, wired through a lightweight manual AppContainer with zero reflection overhead.',
         },
         {
-          label: 'Verifiable & Open Forever',
+          label: 'Opaque 4 KiB Sync & Dual Key Recovery',
           detail:
-            'Licensed under GNU GPL-3.0 with zero ads, zero telemetry, zero analytics, and two built-in guardrails checking live cloud key health.',
+            'Room stores encrypted payloads plus tombstones; OpaqueVaultCodec + VaultMerger apply LWW merges and 4 KiB padding before VaultSyncWorker uploads to drive.appdata. Key recovery uses Android Block Store E2EE plus an offline TransferKeyQrCodec fallback.',
         },
       ],
     },
