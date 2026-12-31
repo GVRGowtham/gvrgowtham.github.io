@@ -214,7 +214,6 @@ import { NOW_DESK } from '../data/now';
                 class="wb-logo"
                 width="48"
                 height="48"
-                decoding="async"
               />
               <div>
                 <h3 class="wb-title">
@@ -242,6 +241,76 @@ import { NOW_DESK } from '../data/now';
           </article>
         ))}
       </div>
+
+      <!-- JOIN THE BETA CLUB: 2-CLICK ANDROID CLOSED TESTING -->
+      <aside class="beta-club card" id="beta-club" data-reveal>
+        <div class="beta-club-head">
+          <div>
+            <p class="eyebrow eyebrow--accent" style="margin-bottom: 8px;">Android Closed Beta · All {APPS.length} Apps</p>
+            <h3 class="beta-club-title">Join the {SITE.brand} Beta Club.</h3>
+            <p class="beta-club-lead">
+              Want to try these apps early and help them reach Google Play Production? Join our shared tester group once, then opt in to any app below — keeping it installed for 14 days makes a huge difference.
+            </p>
+          </div>
+        </div>
+
+        <div class="beta-step-one">
+          <div class="beta-step-copy">
+            <span class="beta-step-num">01</span>
+            <div>
+              <strong>Join the shared Google Group once</strong>
+              <p>Unlocks instant closed-beta access across all {APPS.length} Android apps (no approval wait).</p>
+            </div>
+          </div>
+          <a
+            href={SITE.links.betaGroupUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+          >
+            Join Google Group ↗
+          </a>
+        </div>
+
+        <div class="beta-step-two">
+          <div class="beta-step-copy" style="margin-bottom: 14px;">
+            <span class="beta-step-num">02</span>
+            <div>
+              <strong>Opt in &amp; install any app on Google Play</strong>
+              <p>Use the same Google account you joined the group with — tap <em>Opt in (Web)</em> first on desktop or jump straight to Play on Android.</p>
+            </div>
+          </div>
+
+          <div class="beta-apps-grid">
+            {APPS.map((app) => (
+              <div class="beta-app-row">
+                <div class="beta-app-id">
+                  <img src={app.logo} alt={`${app.name} icon`} width="36" height="36" class="beta-app-logo" />
+                  <span class="beta-app-name">{app.name}</span>
+                </div>
+                <div class="beta-app-links">
+                  <a
+                    href={app.closedBeta.webOptInUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="beta-pill beta-pill--primary"
+                  >
+                    Opt in (Web) ↗
+                  </a>
+                  <a
+                    href={app.closedBeta.playStoreUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="beta-pill"
+                  >
+                    Google Play ↗
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </aside>
     </div>
   </section>
 </BaseLayout>
@@ -780,6 +849,168 @@ import { NOW_DESK } from '../data/now';
     color: var(--accent);
   }
 
+  /* Join the Beta Club banner under Workbench */
+  .beta-club {
+    margin-top: 26px;
+    padding: clamp(22px, 3.2vw, 32px);
+    background: var(--bg-tinted);
+    border-color: var(--border-strong);
+    scroll-margin-top: 88px;
+  }
+
+  .beta-club-title {
+    font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+    margin: 0;
+  }
+
+  .beta-club-lead {
+    margin: 8px 0 0;
+    max-width: 680px;
+    font-size: 14.5px;
+    line-height: 1.62;
+    color: var(--ink-soft);
+  }
+
+  .beta-step-one {
+    margin-top: 20px;
+    padding: 16px 18px;
+    border-radius: var(--radius-md);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .beta-step-two {
+    margin-top: 18px;
+  }
+
+  .beta-step-copy {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .beta-step-copy strong {
+    display: block;
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+
+  .beta-step-copy p {
+    margin: 2px 0 0;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  .beta-step-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    border: 1px solid var(--border-strong);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .beta-apps-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .beta-app-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    min-width: 0;
+  }
+
+  .beta-app-id {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .beta-app-logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .beta-app-name {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .beta-app-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .beta-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-tinted);
+    color: var(--ink-soft);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .beta-pill:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .beta-pill--primary {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .beta-pill--primary:hover {
+    background: var(--accent);
+    color: #fffdf8;
+  }
+
+  :global([data-theme="dark"]) .beta-pill--primary:hover {
+    color: #171412;
+  }
+
   @media (max-width: 1020px) {
     .bento-tile--wide,
     .bento-tile--narrow {
@@ -799,11 +1030,19 @@ import { NOW_DESK } from '../data/now';
     .studio-stamp {
       align-items: flex-start;
     }
+
+    .beta-apps-grid {
+      grid-template-columns: 1fr;
+    }
   }
 
   @media (max-width: 720px) {
     .workbench-grid {
       grid-template-columns: 1fr;
+    }
+
+    .beta-step-one .btn {
+      width: 100%;
     }
   }
 

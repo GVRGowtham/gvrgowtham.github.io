@@ -74,6 +74,69 @@ const otherApps = APPS.filter((item) => item.slug !== app.slug);
       </div>
     </section>
 
+    <!-- 2-STEP ANDROID CLOSED BETA -->
+    <section class="section section--bordered beta-section" id="android-beta">
+      <div class="container">
+        <div class="beta-card card" data-reveal>
+          <div class="beta-card-head">
+            <div>
+              <p class="eyebrow eyebrow--accent" style="margin-bottom: 6px;">Android Closed Beta · 2 Quick Steps</p>
+              <h2>Try {app.name} on Google Play.</h2>
+              <p class="beta-card-lead">
+                Join our shared <strong>{SITE.brand}</strong> tester group once (works across all 4 apps), then opt in and install — keeping it installed for 14 days helps unlock public Play Store launch.
+              </p>
+            </div>
+          </div>
+
+          <div class="beta-steps">
+            <div class="beta-step-box">
+              <div class="beta-step-top">
+                <span class="beta-step-num">01</span>
+                <h3>Join the Tester Group</h3>
+              </div>
+              <p>One-click join on Google Groups — no manual approval wait, and it unlocks closed-beta builds for all four workshop apps.</p>
+              <div class="beta-step-actions">
+                <a
+                  href={SITE.links.betaGroupUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-secondary"
+                >
+                  Join Google Group ↗
+                </a>
+              </div>
+            </div>
+
+            <div class="beta-step-box beta-step-box--accent">
+              <div class="beta-step-top">
+                <span class="beta-step-num">02</span>
+                <h3>Opt In &amp; Install on Play</h3>
+              </div>
+              <p>Using the same Google account, tap <strong>Become a Tester</strong> first, then install {app.name} directly from Google Play.</p>
+              <div class="beta-step-actions">
+                <a
+                  href={app.closedBeta.webOptInUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary"
+                >
+                  Become a Tester (Web) ↗
+                </a>
+                <a
+                  href={app.closedBeta.playStoreUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-ghost"
+                >
+                  Open on Google Play ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- VISUAL SHOWCASE -->
     <section class="section section--bordered">
       <div class="container">
@@ -598,6 +661,89 @@ const otherApps = APPS.filter((item) => item.slug !== app.slug);
     transform: translateX(4px);
   }
 
+  /* 2-Step Android Closed Beta card */
+  .beta-section {
+    scroll-margin-top: 84px;
+    padding-block: clamp(36px, 4.5vw, 56px);
+  }
+
+  .beta-card {
+    padding: clamp(22px, 3.2vw, 32px);
+    background: var(--bg-tinted);
+    border-color: var(--border-strong);
+  }
+
+  .beta-card-lead {
+    margin: 8px 0 0;
+    max-width: 680px;
+    font-size: 14.5px;
+    line-height: 1.62;
+    color: var(--ink-soft);
+  }
+
+  .beta-steps {
+    margin-top: 22px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .beta-step-box {
+    padding: 20px;
+    border-radius: var(--radius-md);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .beta-step-box--accent {
+    border-color: var(--border-strong);
+  }
+
+  .beta-step-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .beta-step-top h3 {
+    font-size: 1.05rem;
+    margin: 0;
+  }
+
+  .beta-step-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    border: 1px solid var(--border-strong);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .beta-step-box p {
+    margin: 0 0 18px;
+    font-size: 14px;
+    line-height: 1.58;
+    color: var(--ink-soft);
+  }
+
+  .beta-step-actions {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
   @media (max-width: 980px) {
     .other-grid {
       grid-template-columns: 1fr;
@@ -609,7 +755,8 @@ const otherApps = APPS.filter((item) => item.slug !== app.slug);
     .mockup-stage,
     .features-grid,
     .pillars-grid,
-    .screenshots-grid {
+    .screenshots-grid,
+    .beta-steps {
       grid-template-columns: 1fr;
     }
   }

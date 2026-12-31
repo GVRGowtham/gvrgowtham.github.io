@@ -24,6 +24,12 @@ export interface AppTrailer {
   ariaLabel: string;
 }
 
+export interface AppClosedBeta {
+  packageId: string;
+  webOptInUrl: string;
+  playStoreUrl: string;
+}
+
 export interface AppItem {
   slug: string;
   name: string;
@@ -47,6 +53,7 @@ export interface AppItem {
     stack: string[];
     pillars: { label: string; detail: string }[];
   };
+  closedBeta: AppClosedBeta;
   trailer?: AppTrailer;
   screenshots?: AppScreenshot[];
   useInteractiveMockup?: boolean;
@@ -131,6 +138,11 @@ export const APPS: AppItem[] = [
         },
       ],
     },
+    closedBeta: {
+      packageId: 'com.dharmatrails.app',
+      webOptInUrl: 'https://play.google.com/apps/testing/com.dharmatrails.app',
+      playStoreUrl: 'https://play.google.com/store/apps/details?id=com.dharmatrails.app',
+    },
     trailer: {
       src: '/images/apps/dharma-trails/promo-trailer.mp4',
       poster: '/images/apps/dharma-trails/trailer-poster.jpg',
@@ -154,9 +166,8 @@ export const APPS: AppItem[] = [
       },
       {
         label: 'Join Android Closed Beta',
-        href: 'https://dharma-trails.web.app/#early-access',
+        href: '#android-beta',
         variant: 'secondary',
-        external: true,
       },
       {
         label: 'Privacy Policy',
@@ -242,6 +253,11 @@ export const APPS: AppItem[] = [
         },
       ],
     },
+    closedBeta: {
+      packageId: 'com.bloombump.app',
+      webOptInUrl: 'https://play.google.com/apps/testing/com.bloombump.app',
+      playStoreUrl: 'https://play.google.com/store/apps/details?id=com.bloombump.app',
+    },
     screenshots: [
       {
         src: '/images/apps/bloom-bump/shot-today.webp',
@@ -262,10 +278,9 @@ export const APPS: AppItem[] = [
         external: true,
       },
       {
-        label: 'Join Android Beta',
-        href: 'https://bloom-bump.web.app/#join-beta',
+        label: 'Join Android Closed Beta',
+        href: '#android-beta',
         variant: 'secondary',
-        external: true,
       },
       {
         label: 'User Manual (PDF)',
@@ -358,6 +373,11 @@ export const APPS: AppItem[] = [
         },
       ],
     },
+    closedBeta: {
+      packageId: 'com.wanderledger.app',
+      webOptInUrl: 'https://play.google.com/apps/testing/com.wanderledger.app',
+      playStoreUrl: 'https://play.google.com/store/apps/details?id=com.wanderledger.app',
+    },
     screenshots: [
       {
         src: '/images/apps/wanderers-ledger/screen-ask-ai.webp',
@@ -378,10 +398,9 @@ export const APPS: AppItem[] = [
         external: true,
       },
       {
-        label: 'Apply for Early Access',
-        href: 'https://wanderers-ledger.web.app/#early-access',
+        label: 'Join Android Closed Beta',
+        href: '#android-beta',
         variant: 'secondary',
-        external: true,
       },
       {
         label: 'User Manual (PDF)',
@@ -474,6 +493,11 @@ export const APPS: AppItem[] = [
         },
       ],
     },
+    closedBeta: {
+      packageId: 'io.github.gvrgowtham.securopass',
+      webOptInUrl: 'https://play.google.com/apps/testing/io.github.gvrgowtham.securopass',
+      playStoreUrl: 'https://play.google.com/store/apps/details?id=io.github.gvrgowtham.securopass',
+    },
     useInteractiveMockup: true,
     links: [
       {
@@ -483,9 +507,14 @@ export const APPS: AppItem[] = [
         external: true,
       },
       {
+        label: 'Join Play Closed Beta',
+        href: '#android-beta',
+        variant: 'secondary',
+      },
+      {
         label: 'Download Android APK',
         href: 'https://github.com/GVRGowtham/securopass/releases/download/dev-latest/securopass-release.apk',
-        variant: 'secondary',
+        variant: 'ghost',
         external: true,
       },
       {

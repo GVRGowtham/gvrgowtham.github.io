@@ -15,6 +15,7 @@ export const SITE = {
     github: 'https://github.com/GVRGowtham',
     linkedin: 'https://www.linkedin.com/in/gvr26/',
     email: 'mailto:vg.life.apps@gmail.com',
+    betaGroupUrl: 'https://groups.google.com/g/vg-life-apps-testers',
     // Paste your public Google Play Developer Page URL here once your first app launches to Production:
     // e.g. 'https://play.google.com/store/apps/dev?id=1234567890'
     googlePlayDevUrl: '',
