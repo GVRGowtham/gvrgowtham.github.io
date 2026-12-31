@@ -190,7 +190,7 @@ import { NOW_DESK } from '../data/now';
         </div>
         <div class="studio-stamp" aria-label="vg.life.apps personal studio mark">
           <span class="stamp-code">{SITE.brand}</span>
-          <span class="stamp-sub">Personal Workshop · 3 Apps</span>
+          <span class="stamp-sub">Personal Workshop · {APPS.length} Apps</span>
         </div>
       </div>
 
@@ -200,7 +200,7 @@ import { NOW_DESK } from '../data/now';
             class="wb-card card card-interactive"
             style={`--app-accent: ${app.accent}; --app-accent-dark: ${app.accentDark};`}
             data-reveal
-            data-delay={index > 0 ? String(index) : undefined}
+            data-delay={index % 2 === 1 ? '1' : undefined}
           >
             <div class="wb-meta">
               <span class="wb-spark">{app.spark}</span>
@@ -658,8 +658,8 @@ import { NOW_DESK } from '../data/now';
 
   .workbench-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
   }
 
   .wb-card {
@@ -796,12 +796,14 @@ import { NOW_DESK } from '../data/now';
       grid-template-columns: 1fr;
     }
 
-    .workbench-grid {
-      grid-template-columns: 1fr;
-    }
-
     .studio-stamp {
       align-items: flex-start;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .workbench-grid {
+      grid-template-columns: 1fr;
     }
   }
 

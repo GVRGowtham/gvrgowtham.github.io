@@ -11,7 +11,7 @@ export const NOW_DESK = {
     {
       label: 'Tinkering',
       detail:
-        'Actively observing real-world usage and steadily improving Bloom & Bump, Wanderer’s Ledger, and SecuroPass.',
+        'Bringing Dharma Trails into Android Closed Beta while steadily improving Bloom & Bump, Wanderer’s Ledger, and SecuroPass.',
     },
     {
       label: 'Exploring',

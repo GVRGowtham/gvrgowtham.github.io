@@ -16,6 +16,14 @@ export interface AppScreenshot {
   caption: string;
 }
 
+export interface AppTrailer {
+  src: string;
+  poster: string;
+  caption: string;
+  buttonLabel: string;
+  ariaLabel: string;
+}
+
 export interface AppItem {
   slug: string;
   name: string;
@@ -39,12 +47,125 @@ export interface AppItem {
     stack: string[];
     pillars: { label: string; detail: string }[];
   };
+  trailer?: AppTrailer;
   screenshots?: AppScreenshot[];
   useInteractiveMockup?: boolean;
   links: AppActionLink[];
 }
 
 export const APPS: AppItem[] = [
+  {
+    slug: 'dharma-trails',
+    name: 'Dharma Trails',
+    subtitle: 'Living Indian kathas where kids learn values through play.',
+    spark: 'Built for a friend’s kid',
+    shortStatus: 'Closed Beta',
+    workbenchBlurb:
+      'Started when a friend wanted an interactive way for their kid to learn everyday values without feeling lectured — turning phone game time into warm, hand-painted Indian kathas.',
+    status: 'Android Closed Beta',
+    version: 'v0.9.0',
+    platform: 'Android',
+    accent: '#1E5A45',
+    accentDark: '#58B88A',
+    accentSoft: 'rgba(30, 90, 69, 0.13)',
+    logo: '/images/apps/dharma-trails/logo.png',
+    summary:
+      'A Studio Ghibli-inspired interactive Indian storybook and gentle puzzle adventure for kids ages 8–13 — bringing Kindness (Daya), Honesty (Satya), and Righteousness (Dharma) alive through voiced stories and choices, 100% offline, ad-free, and kid-safe.',
+    whyIBuiltIt:
+      'I built Dharma Trails after a friend shared that they wanted an interactive way for their kid to learn the right values without feeling lectured — especially since their kid was already glued to phone games. Instead of fighting screen time with rules, I wanted to meet kids where they already are: turning mobile play into warm, hand-painted Indian kathas where kindness, honesty, and everyday dharma are lived through thoughtful choices and gentle puzzles.',
+    highlights: [
+      'Living Indian Kathas — Season 1 starts with an 8-chapter Ramayana-inspired trail',
+      'Hand-Painted 30fps Story Scenes + 30 Expressive Bundled Voiceovers',
+      '100% Offline, Ad-Free & Families-Safe (Zero Accounts, Zero Telemetry)',
+    ],
+    features: [
+      {
+        title: 'Values Lived, Never Lectured',
+        summary:
+          'Explore Kindness (Daya), Honesty (Satya), and Righteousness (Dharma) through replayable story choices with zero judgment or dead ends — designed to spark natural dinner-table conversations with parents.',
+      },
+      {
+        title: 'Pure-Cinema Animated Kathas',
+        summary:
+          'Every story beat combines hand-painted 30fps animated scenes, top-canopy comic speech bubbles, and 30 bundled neural voiceover clips so characters like Aarav, Chiku, and the River Sprite feel alive without robotic TTS.',
+      },
+      {
+        title: 'Thoughtful Puzzles & Interactive World',
+        summary:
+          'Weave a twig bridge for Chiku, balance Mandakini river stepping stones, or uncover visual clues inside Sage Atri’s twilight ashram — wrapped in drifting petals, fireflies, and gentle haptic feedback.',
+      },
+      {
+        title: '100% Offline & Parent-Trusted Safety',
+        summary:
+          'Built from day one for Google Play’s Families Policy and COPPA compliance: zero ads, zero in-app purchases, zero sign-ups, and zero network calls — ideal for flights, road trips, and calm screen time.',
+      },
+    ],
+    architecture: {
+      overview:
+        'A zero-network, 100% offline interactive storybook engine built with React 19, TypeScript, Vite 8, Tailwind CSS v4, and Framer Motion, packaged via Capacitor 9 with a custom 60fps Canvas2D atmosphere renderer, synthesized Indian pentatonic Web Audio soundscape, and bundled studio voiceovers.',
+      stack: [
+        'React 19',
+        'TypeScript',
+        'Vite 8',
+        'Tailwind CSS v4',
+        'Framer Motion',
+        'Capacitor 9',
+        'Canvas2D Atmosphere Engine',
+        'Web Audio API (Raga Bhupali)',
+      ],
+      pillars: [
+        {
+          label: 'Canvas2D Atmosphere & Scene Engine',
+          detail:
+            'GhibliAtmosphereCanvas renders 60fps fireflies, drifting petals, and interactive touch ripples across dawn, river, and twilight presets, synchronized with Framer Motion transitions and bundled 30fps MP4 story scenes.',
+        },
+        {
+          label: 'Raga Bhupali Audio & Bundled Voices',
+          detail:
+            'SoundscapeEngine synthesizes Indian pentatonic chimes (Raga Bhupali: C D E G A) and playful squirrel chirps directly via Web Audio API, paired with 30 pre-recorded MP3 character voiceovers in VoiceoverEngine for zero-latency offline playback.',
+        },
+        {
+          label: 'Zero-Network Families-Safe Boundary',
+          detail:
+            'Capacitor 9 wraps native Haptics, StatusBar, and on-device Preferences storage for virtue progress and replayable story flags — with zero remote APIs, zero analytics SDKs, and webContentsDebuggingEnabled disabled in production.',
+        },
+      ],
+    },
+    trailer: {
+      src: '/images/apps/dharma-trails/promo-trailer.mp4',
+      poster: '/images/apps/dharma-trails/trailer-poster.jpg',
+      caption: 'Official Trailer (0:41) — tap to preview living kathas in motion',
+      buttonLabel: 'Watch Official Trailer (0:41)',
+      ariaLabel: 'Play the Dharma Trails official trailer',
+    },
+    screenshots: [
+      {
+        src: '/images/apps/dharma-trails/shot-trail.webp',
+        alt: 'Dharma Trails Season 1 Adventure Trail screen featuring Chapter 1 Chitrakoot Crossing and upcoming chapters',
+        caption: 'Season 1 Trail — 8 Ramayana-inspired chapters crafted for mindful play',
+      },
+    ],
+    links: [
+      {
+        label: 'Visit Dharma Trails Website',
+        href: 'https://dharma-trails.web.app/',
+        variant: 'primary',
+        external: true,
+      },
+      {
+        label: 'Join Android Closed Beta',
+        href: 'https://dharma-trails.web.app/#early-access',
+        variant: 'secondary',
+        external: true,
+      },
+      {
+        label: 'Privacy Policy',
+        href: 'https://dharma-trails.web.app/privacy.html',
+        variant: 'ghost',
+        external: true,
+      },
+    ],
+  },
   {
     slug: 'bloom-bump',
     name: 'Bloom & Bump',

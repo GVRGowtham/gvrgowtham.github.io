@@ -9,6 +9,7 @@ const { slug } = Astro.props;
 <div class="arch-diagram-card card" role="region" aria-label="System architecture diagram">
   <div class="arch-diagram-bar">
     <span class="arch-diagram-title">
+      {slug === 'dharma-trails' && 'System Architecture · Offline Storybook Engine + Canvas2D + Raga Bhupali Audio + Capacitor 9'}
       {slug === 'bloom-bump' && 'System Architecture · Hybrid Capacitor + Native Java Plugins + Firestore'}
       {slug === 'wanderers-ledger' && 'System Architecture · Offline-First Expo + Native Kotlin Modules + On-Device AI'}
       {slug === 'securopass' && 'System Architecture · Native Kotlin + JNI Memory Safety + Zero-Knowledge Sync'}
@@ -17,6 +18,98 @@ const { slug } = Astro.props;
   </div>
 
   <div class="arch-diagram-scroll">
+    {slug === 'dharma-trails' && (
+      <svg class="arch-svg" viewBox="0 0 880 310" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dharma Trails architecture diagram showing React 19 story UI and 60fps Canvas2D atmosphere engine connected to synthesized Raga Bhupali Web Audio, 30 bundled voiceovers, local 30fps MP4 scenes, and a zero-network Capacitor 9 Families-safe boundary">
+        <defs>
+          <marker id="arrow-dt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" class="svg-arrow-head" />
+          </marker>
+        </defs>
+
+        <!-- Layer backgrounds -->
+        <rect x="14" y="16" width="232" height="278" rx="16" class="svg-zone" />
+        <text x="30" y="40" class="svg-zone-label">STORY UI &amp; MOTION</text>
+
+        <rect x="270" y="16" width="282" height="278" rx="16" class="svg-zone" />
+        <text x="286" y="40" class="svg-zone-label">OFFLINE MEDIA &amp; AUDIO ENGINE</text>
+
+        <rect x="576" y="16" width="290" height="278" rx="16" class="svg-zone svg-zone--accent" />
+        <text x="592" y="40" class="svg-zone-label svg-zone-label--accent">CAPACITOR 9 · ZERO-NETWORK</text>
+
+        <!-- Story UI boxes -->
+        <rect x="30" y="58" width="200" height="64" rx="12" class="svg-node" />
+        <text x="44" y="80" class="svg-node-title">React 19 + Vite 8</text>
+        <text x="44" y="98" class="svg-node-sub">Tailwind v4 + Framer Motion</text>
+        <text x="44" y="112" class="svg-node-sub">SeasonMap, HUD &amp; Bubbles</text>
+
+        <rect x="30" y="136" width="200" height="64" rx="12" class="svg-node svg-node--highlight" />
+        <text x="44" y="158" class="svg-node-title">GhibliAtmosphereCanvas</text>
+        <text x="44" y="176" class="svg-node-sub">60fps fireflies &amp; petals</text>
+        <text x="44" y="190" class="svg-node-sub">Touch ripples (3 presets)</text>
+
+        <rect x="30" y="214" width="200" height="64" rx="12" class="svg-node" />
+        <text x="44" y="236" class="svg-node-title">Interactive Katha Scenes</text>
+        <text x="44" y="254" class="svg-node-sub">ChikuRescue &amp; RiverPuzzle</text>
+        <text x="44" y="268" class="svg-node-sub">AshramDeduction &amp; Tapestry</text>
+
+        <!-- Media & Audio Engine boxes -->
+        <rect x="286" y="58" width="250" height="64" rx="12" class="svg-node svg-node--highlight" />
+        <text x="300" y="80" class="svg-node-title">SoundscapeEngine (Web Audio)</text>
+        <text x="300" y="98" class="svg-node-sub">Synthesized Raga Bhupali chimes</text>
+        <text x="300" y="112" class="svg-node-sub">(C D E G A) + squirrel chirps</text>
+
+        <rect x="286" y="136" width="250" height="64" rx="12" class="svg-node" />
+        <text x="300" y="158" class="svg-node-title">VoiceoverEngine (Bundled)</text>
+        <text x="300" y="176" class="svg-node-sub">30 studio neural MP3 clips</text>
+        <text x="300" y="190" class="svg-node-sub">Zero robotic OS TTS latency</text>
+
+        <rect x="286" y="214" width="250" height="64" rx="12" class="svg-node" />
+        <text x="300" y="236" class="svg-node-title">Bundled Story Media</text>
+        <text x="300" y="254" class="svg-node-sub">3x 30fps hand-painted MP4 beats</text>
+        <text x="300" y="268" class="svg-node-sub">Offline backgrounds &amp; portraits</text>
+
+        <!-- Capacitor 9 & Privacy Boundary -->
+        <rect x="592" y="58" width="258" height="64" rx="12" class="svg-node" />
+        <text x="606" y="80" class="svg-node-title">Native Haptics &amp; StatusBar</text>
+        <text x="606" y="98" class="svg-node-sub">Tactile stone &amp; choice feedback</text>
+        <text x="606" y="112" class="svg-node-sub">Edge-to-edge dark storybook bar</text>
+
+        <rect x="592" y="136" width="258" height="64" rx="12" class="svg-node" />
+        <text x="606" y="158" class="svg-node-title">@capacitor/preferences</text>
+        <text x="606" y="176" class="svg-node-sub">Local save: Daya, Satya, Dharma</text>
+        <text x="606" y="190" class="svg-node-sub">virtues, flags &amp; replayable paths</text>
+
+        <rect x="592" y="214" width="258" height="64" rx="12" class="svg-node svg-node--highlight" />
+        <text x="606" y="236" class="svg-node-title">Families-Safe Local Sandbox</text>
+        <text x="606" y="254" class="svg-node-sub">Zero network · Zero ads · Zero IAP</text>
+        <text x="606" y="268" class="svg-node-sub">COPPA &amp; Play Families compliant</text>
+
+        <!-- Arrows -->
+        <line x1="130" y1="122" x2="130" y2="134" class="svg-line" marker-end="url(#arrow-dt)" />
+        <line x1="130" y1="200" x2="130" y2="212" class="svg-line" marker-end="url(#arrow-dt)" />
+        <path d="M 230 90 C 254 90, 258 90, 284 90" class="svg-line" marker-end="url(#arrow-dt)" />
+        <path d="M 230 246 C 256 246, 256 168, 284 168" class="svg-line" marker-end="url(#arrow-dt)" />
+        <line x1="230" y1="246" x2="284" y2="246" class="svg-line" marker-end="url(#arrow-dt)" />
+        <line x1="536" y1="90" x2="590" y2="90" class="svg-line" marker-end="url(#arrow-dt)" />
+        <path d="M 536 168 C 562 168, 562 168, 590 168" class="svg-line" marker-end="url(#arrow-dt)" />
+        <line x1="536" y1="246" x2="590" y2="246" class="svg-line" marker-end="url(#arrow-dt)" />
+
+        <!-- Calm data-flow signal pulses -->
+        <circle r="3" class="svg-pulse">
+          <animateMotion dur="3.4s" begin="0s" repeatCount="indefinite" path="M 230 90 L 284 90" />
+        </circle>
+        <circle r="3" class="svg-pulse">
+          <animateMotion dur="3.8s" begin="0.8s" repeatCount="indefinite" path="M 230 246 C 256 246, 256 168, 284 168" />
+        </circle>
+        <circle r="3" class="svg-pulse">
+          <animateMotion dur="3.6s" begin="1.5s" repeatCount="indefinite" path="M 536 90 L 590 90" />
+        </circle>
+        <circle r="3" class="svg-pulse">
+          <animateMotion dur="4.0s" begin="2.1s" repeatCount="indefinite" path="M 536 168 L 590 168" />
+        </circle>
+      </svg>
+    )}
+
     {slug === 'bloom-bump' && (
       <svg class="arch-svg" viewBox="0 0 880 310" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bloom & Bump architecture diagram showing React 19 UI bridged via Capacitor 8 to 5 native Android Java plugins, Firebase Auth, and rule-enforced Cloud Firestore">
         <defs>

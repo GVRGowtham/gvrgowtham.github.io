@@ -9,7 +9,7 @@ export const SITE = {
   intro:
     'After 7+ years as a full-stack engineer and Tech Lead, I stepped into engineering management to scale my impact — and discovered I enjoy the other side of the coin just as much. When I spot a real-world problem, I still reach for code, AI-first tools, and a calm look at the big picture.',
   brandStory:
-    'vg stands for my initials. I create solutions when I see a problem — these three apps started from real moments with a friend, my own travels, and my wife, then grew into calm offline-first software.',
+    'vg stands for my initials. I create solutions when I see a problem — these four apps started from real moments with friends, my own travels, and my wife, then grew into calm offline-first software.',
   email: 'vg.life.apps@gmail.com',
   links: {
     github: 'https://github.com/GVRGowtham',
